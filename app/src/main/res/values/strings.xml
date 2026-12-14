@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">الفرعون الصغير</string>
+    <string name="studio_name">Egyphs Entertainment</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_pause">إيقاف مؤقت</string>
+    <string name="cd_queen">الملكة الأم</string>
+    <string name="cd_seal">ختم البوابة</string>
+    <string name="cd_gem_tile">جوهرة هيروغليفية</string>
+    <string name="cd_shen_ring">حلقة الشن</string>
+    <string name="cd_ished_tree">شجرة الإشيد في إيونو</string>
+    <string name="cd_studio_logo">شعار استوديو إيجيفس</string>
+    <string name="cd_pharaoh_emblem">شعار الفرعون الصغير</string>
+</resources>

@@ -1,0 +1,1 @@
+Initial release (1.0.0): 10 temple gates, 50 memory and hieroglyphic cipher levels, 3D enchanted gems, synthesized Hijaz audio, and offline play.

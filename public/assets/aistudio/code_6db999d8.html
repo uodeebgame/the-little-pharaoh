@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-08 خريطة الحروف — الفرعون الصغير</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night-950': '#090B1A',
+            'night-900': '#111633',
+            'night-800': '#1B234D',
+            'amber-gold': '#FFD166',
+            'cream': '#FFF8E7',
+          },
+          fontFamily: {
+            headline: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;family=Noto+Sans+Egyptian+Hieroglyphs&amp;display=swap" rel="stylesheet">
+  <style>
+    .temple-bg {
+      background-color: #05262A;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 10%, rgba(255, 224, 130, 0.85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 84% 16%, rgba(255, 209, 102, 0.7) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 22% 62%, rgba(255, 240, 180, 0.75) 50%, transparent 100%),
+        radial-gradient(2px 2px at 86% 84%, rgba(255, 209, 102, 0.7) 50%, transparent 100%),
+        radial-gradient(circle at 50% 0%, rgba(22, 74, 82, 0.52) 0%, transparent 55%),
+        linear-gradient(180deg, #072E33 0%, #05262A 55%, #090B1A 100%);
+    }
+    .gem-btn-emerald {
+      background: linear-gradient(180deg, #136B3B 0%, #0E542D 58%, #093B1E 100%);
+      border: 2px solid #FFD166;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 5px rgba(0, 35, 16, 0.6),
+        0 4px 0 #072915,
+        0 8px 18px rgba(0, 0, 0, 0.6);
+    }
+    .glyph-card {
+      background: linear-gradient(145deg, rgba(12, 54, 60, 0.9) 0%, rgba(5, 30, 34, 0.96) 100%);
+      border: 1px solid rgba(255, 209, 102, 0.26);
+    }
+    .glyph-card-active {
+      background: linear-gradient(145deg, rgba(20, 74, 82, 0.96) 0%, rgba(8, 40, 46, 0.98) 100%);
+      border: 2px solid #FFD166;
+      box-shadow: 0 0 16px rgba(255, 209, 102, 0.38);
+    }
+  </style>
+</head>
+<body class="bg-night-950 text-cream font-body antialiased overflow-x-hidden w-full">
+  <!-- Shared 3D Relief Filter, 6 Color-Blind-Safe Patterns & 6 Jewel Palettes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="relief3d" x="-25%" y="-25%" width="150%" height="150%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="0.75" result="thick"></feMorphology>
+        <feOffset in="thick" dx="-2" dy="-2.5" result="darkOff"></feOffset>
+        <feGaussianBlur in="darkOff" stdDeviation="1.1" result="darkBlur"></feGaussianBlur>
+        <feFlood flood-color="#05030A" flood-opacity="0.88" result="darkColor"></feFlood>
+        <feComposite in="darkColor" in2="darkBlur" operator="in" result="darkShadow"></feComposite>
+        <feOffset in="thick" dx="2" dy="2.2" result="lightOff"></feOffset>
+        <feGaussianBlur in="lightOff" stdDeviation="0.9" result="lightBlur"></feGaussianBlur>
+        <feFlood flood-color="#FFFFFF" flood-opacity="0.72" result="lightColor"></feFlood>
+        <feComposite in="lightColor" in2="lightBlur" operator="in" result="lightRim"></feComposite>
+        <feMerge>
+          <feMergeNode in="lightRim"></feMergeNode>
+          <feMergeNode in="darkShadow"></feMergeNode>
+          <feMergeNode in="SourceGraphic"></feMergeNode>
+        </feMerge>
+      </filter>
+      <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"></stop>
+        <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.16"></stop>
+        <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.22"></stop>
+      </linearGradient>
+      <pattern id="pat-dots4" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="7" r="2.2" fill="#FFFFFF" fill-opacity="0.32"></circle>
+      </pattern>
+      <pattern id="pat-stripes45" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="6" x2="12" y2="6" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.2"></line>
+      </pattern>
+      <pattern id="pat-stripesH" width="12" height="10" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="5" x2="12" y2="5" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2.2"></line>
+      </pattern>
+      <pattern id="pat-crosshatch" width="14" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 7 H14 M7 0 V14" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6"></path>
+      </pattern>
+      <pattern id="pat-rings" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.6"></circle>
+      </pattern>
+      <pattern id="pat-stripesV" width="10" height="12" patternUnits="userSpaceOnUse">
+        <line x1="5" y1="0" x2="5" y2="12" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2.2"></line>
+      </pattern>
+      <linearGradient id="ruby-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF5E6C"></stop><stop offset="50%" stop-color="#D91630"></stop><stop offset="100%" stop-color="#700414"></stop></linearGradient>
+      <radialGradient id="ruby-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#FF6B78"></stop><stop offset="55%" stop-color="#C9122A"></stop><stop offset="100%" stop-color="#7A0716"></stop></radialGradient>
+      <linearGradient id="emerald-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#70FFAD"></stop><stop offset="50%" stop-color="#19B54F"></stop><stop offset="100%" stop-color="#075220"></stop></linearGradient>
+      <radialGradient id="emerald-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#69F59E"></stop><stop offset="55%" stop-color="#149640"></stop><stop offset="100%" stop-color="#084F20"></stop></radialGradient>
+      <linearGradient id="sapphire-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#75C7FF"></stop><stop offset="50%" stop-color="#1670FF"></stop><stop offset="100%" stop-color="#05297A"></stop></linearGradient>
+      <radialGradient id="sapphire-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#6BBFFF"></stop><stop offset="55%" stop-color="#125CD6"></stop><stop offset="100%" stop-color="#072B78"></stop></radialGradient>
+      <linearGradient id="amber-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF08A"></stop><stop offset="50%" stop-color="#FFA600"></stop><stop offset="100%" stop-color="#8C4200"></stop></linearGradient>
+      <radialGradient id="amber-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#FFE675"></stop><stop offset="55%" stop-color="#E68A00"></stop><stop offset="100%" stop-color="#8F4300"></stop></radialGradient>
+      <linearGradient id="amethyst-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EB99FF"></stop><stop offset="50%" stop-color="#9A26DE"></stop><stop offset="100%" stop-color="#420570"></stop></linearGradient>
+      <radialGradient id="amethyst-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#E080FF"></stop><stop offset="55%" stop-color="#7F1BC2"></stop><stop offset="100%" stop-color="#3E066B"></stop></radialGradient>
+      <linearGradient id="turquoise-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94F7FF"></stop><stop offset="50%" stop-color="#00B4C9"></stop><stop offset="100%" stop-color="#004E5C"></stop></linearGradient>
+      <radialGradient id="turquoise-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#7DF0FA"></stop><stop offset="55%" stop-color="#0095A8"></stop><stop offset="100%" stop-color="#004C59"></stop></radialGradient>
+    </defs>
+  </svg>
+
+  <main class="min-h-[884px] w-full max-w-md mx-auto temple-bg flex flex-col px-4 py-5 gap-4" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-2 w-full">
+      <button type="button" class="min-h-12 px-3.5 gem-btn-emerald rounded-xl text-white font-headline text-xs font-bold flex items-center gap-1.5">
+        <span>العودة للمرحلة</span>
+      </button>
+
+      <div class="text-center">
+        <h1 class="font-headline text-lg font-extrabold text-amber-gold">خريطة الحروف</h1>
+        <p class="text-xs text-slate-200">٢١ رمزًا هيروغليفيًا</p>
+      </div>
+
+      <div class="min-h-12 px-3 rounded-xl bg-[#072B30]/95 border border-amber-gold/45 flex items-center gap-1 text-amber-gold text-xs font-bold">
+        <span>⏱</span>
+        <span>٢١ ث</span>
+      </div>
+    </header>
+
+    <!-- Active Level Gem Strip -->
+    <section class="rounded-2xl p-3 bg-[#072B30]/95 border border-amber-gold/50 flex items-center justify-between gap-2">
+      <span class="text-xs font-bold text-amber-gold shrink-0">رموز المرحلة ١:</span>
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-night-950 border border-amber-gold text-xs font-bold text-cream">س ✓</span>
+        <span class="px-2.5 py-1 rounded-lg bg-night-950 border border-amber-gold/60 text-xs font-bold text-amber-gold">ي</span>
+        <span class="px-2.5 py-1 rounded-lg bg-night-950 border border-amber-gold/60 text-xs font-bold text-amber-gold">د</span>
+        <span class="px-2.5 py-1 rounded-lg bg-night-950 border border-amber-gold/60 text-xs font-bold text-amber-gold">ه</span>
+      </div>
+    </section>
+
+    <!-- 21-Sign 3-Column Grid -->
+    <section id="letterGrid" class="grid grid-cols-3 gap-2.5 pb-4" aria-label="جدول الحروف الواحد والعشرين"></section>
+  </main>
+
+  <script>
+    const PALETTES = {
+      ruby:      { fill: '#6E0716', stroke: '#4A020C', pat: 'pat-dots4' },
+      emerald:   { fill: '#074F20', stroke: '#033313', pat: 'pat-stripesH' },
+      sapphire:  { fill: '#072C7D', stroke: '#03194D', pat: 'pat-stripes45' },
+      amber:     { fill: '#7D3B00', stroke: '#542400', pat: 'pat-crosshatch' },
+      amethyst:  { fill: '#40066E', stroke: '#270245', pat: 'pat-rings' },
+      turquoise: { fill: '#004A57', stroke: '#002F38', pat: 'pat-stripesV' },
+    };
+
+    const SIGNS = [
+      { letter: 'ا', char: '\u{1313F}', color: 'ruby', active: false },
+      { letter: 'ب', char: '\u{130C0}', color: 'turquoise', active: false },
+      { letter: 'ت', char: '\u{133CF}', color: 'sapphire', active: false },
+      { letter: 'ج', char: '\u{133BC}', color: 'amber', active: false },
+      { letter: 'ح', char: '\u{1339B}', color: 'amethyst', active: false },
+      { letter: 'خ', char: '\u{1340D}', color: 'turquoise', active: false },
+      { letter: 'د', char: '\u{130A7}', color: 'sapphire', active: true },
+      { letter: 'ر', char: '\u{1308B}', color: 'emerald', active: false },
+      { letter: 'ز', char: '\u{13283}', color: 'sapphire', active: false },
+      { letter: 'س', char: '\u{132F4}', color: 'ruby', active: true },
+      { letter: 'ش', char: '\u{13219}', color: 'amethyst', active: false },
+      { letter: 'ع', char: '\u{1309D}', color: 'turquoise', active: false },
+      { letter: 'ف', char: '\u{13191}', color: 'ruby', active: false },
+      { letter: 'ق', char: '\u{1320E}', color: 'emerald', active: false },
+      { letter: 'ك', char: '\u{133D1}', color: 'sapphire', active: false },
+      { letter: 'ل', char: '\u{130ED}', color: 'amber', active: false },
+      { letter: 'م', char: '\u{13153}', color: 'amethyst', active: false },
+      { letter: 'ن', char: '\u{13216}', color: 'turquoise', active: false },
+      { letter: 'ه', char: '\u{13254}', color: 'amber', active: true },
+      { letter: 'و', char: '\u{13171}', color: 'emerald', active: false },
+      { letter: 'ي', char: '\u{131CC}', color: 'emerald', active: true },
+    ];
+
+    const grid = document.getElementById('letterGrid');
+    SIGNS.forEach(({ letter, char, color, active }) => {
+      const p = PALETTES[color];
+      const card = document.createElement('div');
+      card.className = `${active ? 'glyph-card-active' : 'glyph-card'} rounded-2xl p-2 flex items-center justify-between gap-1.5`;
+      card.innerHTML = `
+        <div class="w-12 h-12 shrink-0">
+          <svg class="w-full h-full" viewBox="0 0 116 116">
+            <rect x="2" y="2" width="112" height="112" rx="22" fill="url(#${color}-base)" />
+            <polygon points="20,4 96,4 86,16 30,16" fill="#FFFFFF" fill-opacity="0.46" />
+            <polygon points="4,20 16,30 16,86 4,96" fill="#FFFFFF" fill-opacity="0.26" />
+            <polygon points="112,20 112,96 100,86 100,30" fill="#000000" fill-opacity="0.26" />
+            <polygon points="20,112 30,100 86,100 96,112" fill="#000000" fill-opacity="0.48" />
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#${color}-table)" />
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#${p.pat})" />
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#glassShine)" />
+            <text x="58" y="62" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans Egyptian Hieroglyphs', sans-serif" font-size="52" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.2" filter="url(#relief3d)">${char}</text>
+          </svg>
+        </div>
+        <span class="font-headline text-xl font-extrabold ${active ? 'text-amber-gold' : 'text-cream'} pl-1.5">${letter}</span>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+
+
+</body></html>

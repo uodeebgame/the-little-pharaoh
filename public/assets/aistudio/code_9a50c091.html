@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-06 المعاينة والحفظ — الفرعون الصغير</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night-950': '#090B1A',
+            'night-900': '#111633',
+            'night-800': '#1B234D',
+            'amber-gold': '#FFD166',
+            'cream': '#FFF8E7',
+          },
+          fontFamily: {
+            headline: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    .temple-bg {
+      background-color: #05262A;
+    }
+    .gate-backdrop {
+      transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.06);
+      transition: transform 0.2s ease-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gate-backdrop {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+    .gem-btn-lapis {
+      background: linear-gradient(180deg, #1E3A5F 0%, #122640 60%, #0A1729 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.5);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.22),
+        inset 0 -3px 5px rgba(5, 8, 25, 0.6),
+        0 4px 0 #06101E,
+        0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+    /* Floating Ancient Egyptian Sanctuary Board (Z-axis separated) */
+    .stone-board {
+      background: linear-gradient(160deg, rgba(14, 59, 66, 0.92) 0%, rgba(7, 37, 42, 0.94) 65%, rgba(4, 23, 27, 0.96) 100%);
+      border: 2px solid rgba(255, 209, 102, 0.6);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 209, 102, 0.22),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.7),
+        0 18px 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+    }
+    .stone-cell {
+      background: linear-gradient(145deg, #041C20 0%, #0A2E33 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.24);
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.78);
+    }
+  </style>
+</head>
+<body class="bg-night-950 text-cream font-body antialiased overflow-x-hidden w-full">
+  <!-- Shared 3D Faceted Gem Orbs + Color-Blind-Safe Geometric Patterns (NO hieroglyphs during Study) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"></stop>
+        <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.16"></stop>
+        <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.25"></stop>
+      </linearGradient>
+      <!-- 4 Color-Blind-Safe Patterns -->
+      <pattern id="pat-dots4" width="14" height="14" patternUnits="userSpaceOnUse">
+        <circle cx="7" cy="7" r="2.2" fill="#FFFFFF" fill-opacity="0.34"></circle>
+      </pattern>
+      <pattern id="pat-stripesH" width="12" height="10" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="5" x2="12" y2="5" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="2.2"></line>
+      </pattern>
+      <pattern id="pat-stripes45" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="6" x2="12" y2="6" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2.2"></line>
+      </pattern>
+      <pattern id="pat-crosshatch" width="14" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 7 H14 M7 0 V14" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.6"></path>
+      </pattern>
+      <linearGradient id="ruby-base" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FF5E6C"></stop><stop offset="50%" stop-color="#D91630"></stop><stop offset="100%" stop-color="#700414"></stop>
+      </linearGradient>
+      <radialGradient id="ruby-table" cx="42%" cy="38%" r="62%">
+        <stop offset="0%" stop-color="#FF7A85"></stop><stop offset="55%" stop-color="#C9122A"></stop><stop offset="100%" stop-color="#7A0716"></stop>
+      </radialGradient>
+      <linearGradient id="emerald-base" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#70FFAD"></stop><stop offset="50%" stop-color="#19B54F"></stop><stop offset="100%" stop-color="#075220"></stop>
+      </linearGradient>
+      <radialGradient id="emerald-table" cx="42%" cy="38%" r="62%">
+        <stop offset="0%" stop-color="#78FFAA"></stop><stop offset="55%" stop-color="#149640"></stop><stop offset="100%" stop-color="#084F20"></stop>
+      </radialGradient>
+      <linearGradient id="sapphire-base" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#75C7FF"></stop><stop offset="50%" stop-color="#1670FF"></stop><stop offset="100%" stop-color="#05297A"></stop>
+      </linearGradient>
+      <radialGradient id="sapphire-table" cx="42%" cy="38%" r="62%">
+        <stop offset="0%" stop-color="#80C8FF"></stop><stop offset="55%" stop-color="#125CD6"></stop><stop offset="100%" stop-color="#072B78"></stop>
+      </radialGradient>
+      <linearGradient id="amber-base" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF08A"></stop><stop offset="50%" stop-color="#FFA600"></stop><stop offset="100%" stop-color="#8C4200"></stop>
+      </linearGradient>
+      <radialGradient id="amber-table" cx="42%" cy="38%" r="62%">
+        <stop offset="0%" stop-color="#FFE880"></stop><stop offset="55%" stop-color="#E68A00"></stop><stop offset="100%" stop-color="#8F4300"></stop>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <main class="relative overflow-hidden min-h-[884px] w-full max-w-md mx-auto temple-bg flex flex-col justify-between px-4 py-6 gap-5" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Gate 1 Z-Axis Architectural Backdrop + Atmospheric Depth Vignette -->
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVM3OqtNP49z-TfPqCi8NuPyFbng-rTsTSX-sidsJa5msNSk1_iiqXiOc3FnzG5GOSKH8P_XUgTAa2jZfgeFmUQHrds3Jw85z_4sr7qtwC3HpV8bgiIRqdi28sJy4Fvt1rIszRWnw4ToCWkP9wX-7HbSz8F7nNRR5Lsb-YKEYs6a7Mh3dbuiBdpfyqa2VXX2TDr5ynizY2EWGIpSkTUkAHoQNeqSUhfNnLDbK5Uk5elhwsUEV70eeiDXe--j-2WMjnV8I" alt class="gate-backdrop w-full h-full object-cover object-center opacity-85">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#05262A]/75 via-[#05262A]/45 to-[#090B1A]/85"></div>
+    </div>
+
+    <!-- Top HUD -->
+    <header class="relative z-10 flex items-center justify-between gap-2 w-full">
+      <button type="button" aria-label="إيقاف مؤقت" class="min-h-12 min-w-12 gem-btn-lapis rounded-xl flex items-center justify-center text-cream">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"></path>
+        </svg>
+      </button>
+
+      <div class="text-center">
+        <p class="text-xs text-amber-gold font-bold">البوابة ١ · سيدة الرجفة</p>
+        <h1 class="font-headline text-lg font-extrabold text-cream">المرحلة ١ · احفظ الجواهر</h1>
+      </div>
+
+      <div class="min-h-12 px-3 gem-btn-lapis rounded-xl flex items-center gap-1 text-amber-gold text-sm font-bold">
+        <span>★★★</span>
+      </div>
+    </header>
+
+    <!-- Circular Study Countdown Ring -->
+    <section class="relative z-10 flex flex-col items-center gap-2">
+      <div class="relative w-20 h-20 flex items-center justify-center">
+        <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="rgba(5, 38, 42, 0.88)" stroke="rgba(255, 209, 102, 0.22)" stroke-width="6"></circle>
+          <circle cx="40" cy="40" r="34" fill="none" stroke="#FFD166" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="53.4"></circle>
+        </svg>
+        <span class="absolute font-headline text-xl font-extrabold text-amber-gold">٤ ث</span>
+      </div>
+      <p class="text-sm text-cream font-semibold">تذكّر مواضع الألوان والزخارف الأربعة</p>
+    </section>
+
+    <!-- Floating Door 1 Hieroglyphic 3x3 Play Board -->
+    <section class="relative z-10 w-full aspect-square rounded-2xl overflow-hidden shadow-[0_18px_40px_rgba(0,0,0,0.65)]" aria-label="لوح المعاينة ٣×٣">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMi5pgPKA_LmX13NRP5VhvMwr2Vp3SkkycZTh0jPy5xB5IJ2lPmayuNGYUp5inzw2pA3D41d8sDp78_DT3fbOVlt8EQDuBtHLSuBbXBxJBbzu2ssf_i8oEq2uDHmIYmQi82wZLjIVjtFX2E70xClCOn1iN5WbPIvniJLawnj4BQTNx3sQ18a4_UNV1qTo_1iOrZR3SZWPXaER7MbBC-3chGg7Vp1QyHEAglr1kGBKXWzO56ru6SgyNl8dzo4vW-XbC4Z2U" alt class="w-full h-full object-cover select-none pointer-events-none">
+      <div class="absolute inset-[18.5%] grid grid-cols-3 grid-rows-3 gap-2">
+        <!-- (0,0) Empty -->
+        <div></div>
+
+        <!-- (0,1) Ruby Orb + Dots4 Pattern -->
+        <div class="p-1.5 flex items-center justify-center">
+          <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(235,38,64,0.65)]" viewBox="0 0 116 116">
+            <rect x="4" y="4" width="108" height="108" rx="22" fill="url(#ruby-base)"></rect>
+            <polygon points="20,6 96,6 86,18 30,18" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="6,20 18,30 18,86 6,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="110,20 110,96 98,86 98,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,110 30,98 86,98 96,110" fill="#000000" fill-opacity="0.45"></polygon>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#ruby-table)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#pat-dots4)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#glassShine)"></rect>
+            <path d="M92 18 L93.5 22 L97.5 23.5 L93.5 25 L92 29 L90.5 25 L86.5 23.5 L90.5 22 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+          </svg>
+        </div>
+
+        <!-- (0,2) Empty -->
+        <div></div>
+
+        <!-- (1,0) Emerald Orb + Horizontal Stripes Pattern -->
+        <div class="p-1.5 flex items-center justify-center">
+          <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(34,211,95,0.65)]" viewBox="0 0 116 116">
+            <rect x="4" y="4" width="108" height="108" rx="22" fill="url(#emerald-base)"></rect>
+            <polygon points="20,6 96,6 86,18 30,18" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="6,20 18,30 18,86 6,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="110,20 110,96 98,86 98,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,110 30,98 86,98 96,110" fill="#000000" fill-opacity="0.45"></polygon>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#emerald-table)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#pat-stripesH)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#glassShine)"></rect>
+            <path d="M92 18 L93.5 22 L97.5 23.5 L93.5 25 L92 29 L90.5 25 L86.5 23.5 L90.5 22 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+          </svg>
+        </div>
+
+        <!-- (1,1) Empty -->
+        <div></div>
+
+        <!-- (1,2) Sapphire Orb + 45deg Stripes Pattern -->
+        <div class="p-1.5 flex items-center justify-center">
+          <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(30,136,255,0.65)]" viewBox="0 0 116 116">
+            <rect x="4" y="4" width="108" height="108" rx="22" fill="url(#sapphire-base)"></rect>
+            <polygon points="20,6 96,6 86,18 30,18" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="6,20 18,30 18,86 6,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="110,20 110,96 98,86 98,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,110 30,98 86,98 96,110" fill="#000000" fill-opacity="0.45"></polygon>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#sapphire-table)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#pat-stripes45)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#glassShine)"></rect>
+            <path d="M92 18 L93.5 22 L97.5 23.5 L93.5 25 L92 29 L90.5 25 L86.5 23.5 L90.5 22 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+          </svg>
+        </div>
+
+        <!-- (2,0) Empty -->
+        <div></div>
+
+        <!-- (2,1) Amber Orb + Crosshatch Pattern -->
+        <div class="p-1.5 flex items-center justify-center">
+          <svg class="w-full h-full drop-shadow-[0_0_12px_rgba(255,179,0,0.65)]" viewBox="0 0 116 116">
+            <rect x="4" y="4" width="108" height="108" rx="22" fill="url(#amber-base)"></rect>
+            <polygon points="20,6 96,6 86,18 30,18" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="6,20 18,30 18,86 6,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="110,20 110,96 98,86 98,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,110 30,98 86,98 96,110" fill="#000000" fill-opacity="0.45"></polygon>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#amber-table)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#pat-crosshatch)"></rect>
+            <rect x="16" y="16" width="84" height="84" rx="14" fill="url(#glassShine)"></rect>
+            <path d="M92 18 L93.5 22 L97.5 23.5 L93.5 25 L92 29 L90.5 25 L86.5 23.5 L90.5 22 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+          </svg>
+        </div>
+
+        <!-- (2,2) Empty -->
+        <div></div>
+      </div>
+    </section>
+
+    <!-- Bottom Peek & Teal-Gold Veil Cue -->
+    <footer class="relative z-10 flex items-center justify-between gap-3 w-full">
+      <div class="px-3.5 py-2.5 rounded-xl bg-[#072B30]/95 border border-amber-gold/40 text-xs text-slate-100 flex-1 text-center shadow-[inset_3px_0_0_#FFD166]">
+        ينسدل ستار الحفظ الذهبي عند انتهاء العد
+      </div>
+      <button type="button" class="min-h-12 px-4 gem-btn-lapis rounded-xl text-amber-gold text-xs font-bold shrink-0 flex items-center gap-1.5">
+        <span>نظرة سريعة</span>
+        <span class="px-1.5 py-0.5 rounded bg-night-950 text-cream">١</span>
+      </button>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const bg = document.querySelector('.gate-backdrop');
+      if (!bg || mq.matches) return;
+      window.addEventListener('scroll', function () {
+        if (mq.matches) return;
+        bg.style.setProperty('--parallax-y', (window.scrollY * 0.3).toFixed(1) + 'px');
+      }, { passive: true });
+    })();
+  </script>
+
+
+</body></html>

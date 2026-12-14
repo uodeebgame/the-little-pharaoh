@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Concept 1: Enchanted Gems — الفرعون الصغير</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night-950': '#090B1A',
+            'night-900': '#111633',
+            'amber-gold': '#FFD166',
+            'cream': '#FFF8E7',
+          },
+          fontFamily: {
+            headline: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    .title-fullbleed {
+      background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrBIUJC0z4E7yWxI0A81LN6U_RGeyFLTcYCtFmwypbk6i_fEW8U1lZP-CWRZVV0NmBDcAk66Tmxhi8Np514ejwd2oR67C6sP4c0_vJIicSrmxbNfDqOFEnjPKA8EOdnh0VOepQmN8-UnfnH_FtgxOBYe9pKZ0CkBgkIFZ9YivjDKy9cy154TTeAhplaumyxdC9rU0jegeTDb25-wOPiAmQErlLLsiSFhspobAMfCE7zCIr24a2yxOGnmLR_cl852');
+      background-size: cover;
+      background-position: top center;
+    }
+    /* 3D Gold-Rimmed Emerald Gem Primary Button */
+    .gem-btn-emerald {
+      background: linear-gradient(180deg, #27B868 0%, #178046 55%, #116134 100%);
+      border: 2px solid #FFD166;
+      box-shadow:
+        inset 0 3px 3px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 6px rgba(0, 40, 18, 0.55),
+        0 6px 0 #0B3D20,
+        0 14px 28px rgba(0, 0, 0, 0.65);
+    }
+    /* 3D Gold-Trimmed Sapphire/Lapis Gem Secondary Buttons */
+    .gem-btn-lapis {
+      background: linear-gradient(180deg, #283A7A 0%, #192454 60%, #10173B 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 5px rgba(5, 8, 25, 0.6),
+        0 4px 0 #080C22,
+        0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+    .title-shadow {
+      text-shadow: 0 4px 0 #090B1A, 0 8px 24px rgba(255, 209, 102, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-night-950 text-cream font-body antialiased overflow-x-hidden w-full">
+  <main class="min-h-[884px] w-full max-w-md mx-auto title-fullbleed flex flex-col justify-between px-5 py-8 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Subtle Bottom-Third Legibility Gradient (keeps upper character 100% clear) -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night-950 via-night-950/75 to-transparent" aria-hidden="true"></div>
+
+    <!-- Top Studio Pill -->
+    <header class="flex items-center justify-between w-full relative z-10">
+      <span class="px-3.5 py-1 rounded-full bg-night-900/80 border border-amber-gold/45 text-amber-gold text-xs font-semibold shadow-md">
+        ١٠ بوابات · ٥٠ مرحلة
+      </span>
+      <span class="px-3 py-1 rounded-full bg-night-900/70 border border-amber-gold/25 text-xs text-cream font-semibold">
+        Egyphs
+      </span>
+    </header>
+
+    <!-- Bottom-Third Title & 3D Gem Buttons (Hero & Gems occupy upper two-thirds seamlessly) -->
+    <section class="flex flex-col gap-5 w-full mt-auto pt-64 pb-2 relative z-10">
+      <div class="flex flex-col items-center gap-1 text-center">
+        <h1 class="font-headline text-4xl font-extrabold text-amber-gold title-shadow">
+          الفرعون الصغير
+        </h1>
+        <p class="text-sm text-cream font-medium">
+          تحدّي الذاكرة وأحجار الهيروغليفية
+        </p>
+      </div>
+
+      <button type="button" class="w-full min-h-14 gem-btn-emerald rounded-2xl text-white font-headline text-xl font-bold flex items-center justify-center active:translate-y-1 transition-transform">
+        ابدأ الطريق
+      </button>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" class="min-h-12 gem-btn-lapis rounded-xl text-cream text-xs font-semibold px-2 flex items-center justify-center text-center active:translate-y-0.5 transition-transform">
+          خريطة الحروف
+        </button>
+        <button type="button" class="min-h-12 gem-btn-lapis rounded-xl text-cream text-xs font-semibold px-2 flex items-center justify-center text-center active:translate-y-0.5 transition-transform">
+          الإعدادات
+        </button>
+        <button type="button" class="min-h-12 gem-btn-lapis rounded-xl text-cream text-xs font-semibold px-2 flex items-center justify-center text-center active:translate-y-0.5 transition-transform">
+          عن اللعبة
+        </button>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

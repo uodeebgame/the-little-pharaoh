@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفرعون الصغير — الهوية البصرية للعبة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@600;700;800&amp;family=Noto+Sans+Egyptian+Hieroglyphs&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night-950: #090B1A;
+      --night-900: #111633;
+      --night-800: #1B234D;
+      --amber-gold: #FFD166;
+      --cream: #FFF8E7;
+      --muted: #B8C0E0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #1F285C 0%, #111633 45%, #090B1A 100%);
+      color: var(--cream);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      padding: 36px;
+      width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    h1, h2, h3, .kufi { font-family: 'Noto Kufi Arabic', sans-serif; }
+    .card {
+      background: rgba(20, 26, 58, 0.9);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+    .eyebrow {
+      color: var(--amber-gold);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .header h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--amber-gold);
+      text-shadow: 0 4px 12px rgba(255, 209, 102, 0.25);
+      margin: 4px 0 8px;
+    }
+    .header p { color: var(--muted); font-size: 15px; max-width: 580px; line-height: 1.7; }
+    .chips { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .chip {
+      background: var(--night-800);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .logo-showcase {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .game-icon {
+      width: 156px;
+      height: 156px;
+      border-radius: 28px;
+      padding: 5px;
+      background: linear-gradient(135deg, #FFD166, #D97714);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .game-icon img {
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      object-fit: cover;
+      display: block;
+    }
+    .studio-3d {
+      width: 156px;
+      height: 156px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 209, 102, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .studio-3d img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--amber-gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .swatch {
+      background: var(--night-950);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .swatch-color {
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .swatch-name { font-size: 13px; font-weight: 700; color: var(--cream); }
+    .swatch-hex { font-size: 12px; color: var(--muted); direction: ltr; text-align: right; }
+
+    /* 6 3D Beveled Gem Play Colors */
+    .gem-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .gem-tile {
+      border-radius: 18px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 3px 4px rgba(255,255,255,0.65), inset 0 -5px 8px rgba(0,0,0,0.55), 0 10px 20px rgba(0,0,0,0.5);
+    }
+    .gem-tile::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+    }
+    .gem-glyph {
+      font-family: 'Noto Sans Egyptian Hieroglyphs', sans-serif;
+      font-size: 38px;
+      line-height: 1;
+      color: rgba(12, 8, 22, 0.82);
+      text-shadow: 0 1.5px 0 rgba(255,255,255,0.5);
+      z-index: 1;
+    }
+    .gem-label { font-size: 12px; font-weight: 700; color: #FFF; text-shadow: 0 1px 2px rgba(0,0,0,0.75); z-index: 1; }
+
+    /* Matching 3D Gold-Rimmed Gem Buttons */
+    .btn-demo { display: flex; flex-direction: column; gap: 14px; }
+    .gem-btn-emerald {
+      background: linear-gradient(180deg, #27B868 0%, #178046 55%, #116134 100%);
+      border: 2px solid #FFD166;
+      box-shadow: inset 0 3px 3px rgba(255,255,255,0.45), inset 0 -4px 6px rgba(0,40,18,0.55), 0 6px 0 #0B3D20;
+      color: #FFF;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .gem-btn-lapis {
+      background: linear-gradient(180deg, #283A7A 0%, #192454 60%, #10173B 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.55);
+      box-shadow: inset 0 2px 2px rgba(255,255,255,0.25), inset 0 -3px 5px rgba(5,8,25,0.6), 0 4px 0 #080C22;
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .ref-sheet {
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 209, 102, 0.35);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="card header">
+    <div>
+      <div class="eyebrow">الهوية البصرية المعتمدة · مستند المواصفات PSD v8.0</div>
+      <h1>الفرعون الصغير — Enchanted Gems</h1>
+      <p>
+        هوية بصرية متكاملة ثلاثية الأبعاد: شعار اللعبة، شعار الاستوديو الذهبي المرصّع بالجواهر، أحجار الرموز الـ ٢١ المشطوفة، وأزرار اللعب المتناسقة.
+      </p>
+      <div class="chips">
+        <span class="chip">عربي أولاً (RTL)</span>
+        <span class="chip">جواهر ثلاثية الأبعاد</span>
+        <span class="chip">أزرار بإطار ذهبي</span>
+      </div>
+    </div>
+    <div class="logo-showcase">
+      <div class="game-icon">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ3mXZKkZeiKsEMaaVVyQQI2RcqC1ZNiXavjm7lQCaIEjZ6NvcK03J6vKDJ-RMcMxun1IbXPmjBkjQFIDJ0XdKTOJprhwfXiy-ziKPjcqveqJ1k6vys2Wwe1RDHNXdSr6KqHWLBkMCkLv2GIyfKrztD2_MykcVxLscPp0-DSA1ZOYeFVu-gfBntBX1DMS_4BaLpHJqLGe2qp-4W64McZgQrgmSD4MpW9cZUYvEHlZC9-W_MiS5z7shnkKc" alt="أيقونة الفرعون الصغير">
+      </div>
+      <div class="studio-3d">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrApJKMMUV-rbSdvSalBbvCjy05NnpVaANG9sGG6IOEdXkDOkfNI-msFHjoMGzh-AEJgC3lq6p6HsNMxLa6HAFD8hHQ4EcbnJQA-lY70o9HZXRtEWbMkNpIAD9bL_0_Bh6eI_k-HJjI6RZyylLuDODNfn2GR5tlw070-sz4oudnM__E6cwghDvNs6YC1TTNc61AfqeVV6JyaC8L7owdZK7RANE_Fq2j_Mxjb5caiqyKkmBb5i19jkIeNKMY" alt="Egyphs Entertainment 3D">
+      </div>
+    </div>
+  </header>
+
+  <!-- 6 3D Gem Play Colors -->
+  <section class="card">
+    <div class="section-title">
+      <span>ألوان الجواهر الستة (أحجار اللعب والرموز)</span>
+      <span style="font-size: 13px; color: var(--muted);">نفس طراز الجواهر المشطوفة المضيئة في الأيقونة</span>
+    </div>
+    <div class="gem-row">
+      <div class="gem-tile" style="background: linear-gradient(135deg, #FF6B6B, #E53935, #8E0000);">
+        <span class="gem-glyph">𓄿</span>
+        <span class="gem-label">ياقوت أحمر</span>
+      </div>
+      <div class="gem-tile" style="background: linear-gradient(135deg, #64B5F6, #1E88E5, #0A3880);">
+        <span class="gem-glyph">𓂀</span>
+        <span class="gem-label">لازورد أزرق</span>
+      </div>
+      <div class="gem-tile" style="background: linear-gradient(135deg, #69F0AE, #2ECC71, #0F6B35);">
+        <span class="gem-glyph">𓋹</span>
+        <span class="gem-label">زمرد أخضر</span>
+      </div>
+      <div class="gem-tile" style="background: linear-gradient(135deg, #FFE57F, #FFB300, #B25900);">
+        <span class="gem-glyph">𓆣</span>
+        <span class="gem-label">كهرمان ذهبي</span>
+      </div>
+      <div class="gem-tile" style="background: linear-gradient(135deg, #EA80FC, #9C27B0, #4A0072);">
+        <span class="gem-glyph">𓅓</span>
+        <span class="gem-label">جمشت بنفسجي</span>
+      </div>
+      <div class="gem-tile" style="background: linear-gradient(135deg, #80DEEA, #00ACC1, #005662);">
+        <span class="gem-glyph">𓇋</span>
+        <span class="gem-label">فيروزي</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- World Palette + 3D Buttons + 3D Glyphs Preview -->
+  <div class="grid-2">
+    <section class="card">
+      <div class="section-title"><span>لوحة ألوان عالم المعبد</span></div>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#090B1A;"></div>
+          <div class="swatch-name">سماء المعبد</div>
+          <div class="swatch-hex">#090B1A</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#111633;"></div>
+          <div class="swatch-name">ليل نيلي</div>
+          <div class="swatch-hex">#111633</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#192454;"></div>
+          <div class="swatch-name">حجر لازوردي</div>
+          <div class="swatch-hex">#192454</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FFD166;"></div>
+          <div class="swatch-name">ذهب ملكي</div>
+          <div class="swatch-hex">#FFD166</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#178046;"></div>
+          <div class="swatch-name">زمرد البدء</div>
+          <div class="swatch-hex">#178046</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FFF8E7;"></div>
+          <div class="swatch-name">حبر كريمي</div>
+          <div class="swatch-hex">#FFF8E7</div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top: 24px;"><span>أزرار الجواهر ثلاثية الأبعاد</span></div>
+      <div class="btn-demo">
+        <div class="gem-btn-emerald">ابدأ الطريق</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+          <div class="gem-btn-lapis">خريطة الحروف</div>
+          <div class="gem-btn-lapis">الإعدادات</div>
+          <div class="gem-btn-lapis">عن اللعبة</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><span>الرموز الهيروغليفية في جواهر ثلاثية الأبعاد</span></div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCex1uzb0J6Z1BfLqVGaAgsDYVIYRvESwDs9spNqjuyS5A3lz7BKxIy-5t4ZnwD1nuJisgMYIZsVWbCT400pZDuhiinuvO3yj444NRDO5uUF1l-msDopTxiEKLwHq4noeZH6y0fDtmYdqFE1d2TQJ2_b_j05-OwppC6BccuMmQwr7BZx5O4og1EBgIvhvURoiN2sGUIL4tHP4Xz1rp-8_w1603whcqhX2RKzjaPOHWPRe5Be00IP5BtfN2UafvU" alt="الرموز الهيروغليفية ثلاثية الأبعاد" class="ref-sheet">
+    </section>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-01 Splash — الفرعون الصغير</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night-950': '#090B1A',
+            'night-900': '#111633',
+            'amber-gold': '#FFD166',
+            'cream': '#FFF8E7',
+          },
+          fontFamily: {
+            headline: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    .splash-art {
+      background-image: url('https://lh3.googleusercontent.com/aida/ALJJyrB9mEuwd2N4-oUG4p9X0x2hPj6kD2UAtfdpSNReNwDNF1jEWhATCSVmNhZF9hGaUPtXwlUmlafU5kweuN1SYcNFSoDzuJiVUJeUgui4sUnQW164v_PL4PTo9fHwt2RjGT8_IePvgzEe8FrtY3QcjyeAiDe6oyFJ_0K9I-8aEQzOnCLc5jgWnSX4HEwt34hoRyj3rns05p291cw8I1Bbg8vGeCTaEpeYlA4xZMVQxG9BRoMa9gPrezUmx8LLLA');
+      background-size: cover;
+      background-position: center;
+    }
+    .logo-3d-blend {
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(circle at center, #000 50%, transparent 86%);
+      mask-image: radial-gradient(circle at center, #000 50%, transparent 86%);
+    }
+    .gem-progress-track {
+      background: linear-gradient(180deg, #0D122B 0%, #18214A 100%);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75), 0 0 12px rgba(255, 209, 102, 0.25);
+    }
+    .gem-progress-fill {
+      background: linear-gradient(90deg, #E53935 0%, #FFB300 35%, #2ECC71 70%, #1E88E5 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 12px rgba(255, 209, 102, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-night-950 text-cream font-body antialiased overflow-x-hidden w-full">
+  <main class="min-h-[884px] w-full max-w-md mx-auto splash-art flex flex-col items-center justify-between px-6 py-10 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Subtle Atmospheric Vignette -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-night-950/45 via-transparent to-night-950/80" aria-hidden="true"></div>
+
+    <!-- Top Game Pill -->
+    <header class="relative z-10 pt-2">
+      <span class="px-4 py-1.5 rounded-full bg-night-900/85 border border-amber-gold/45 text-amber-gold text-xs font-semibold shadow-lg">
+        الفرعون الصغير
+      </span>
+    </header>
+
+    <!-- Center 3D Sculpted Gold & Gem Egyphs Studio Logo Blended into Temple Sky -->
+    <section class="relative z-10 flex flex-col items-center justify-center my-auto">
+      <div class="w-64 h-64 flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrApJKMMUV-rbSdvSalBbvCjy05NnpVaANG9sGG6IOEdXkDOkfNI-msFHjoMGzh-AEJgC3lq6p6HsNMxLa6HAFD8hHQ4EcbnJQA-lY70o9HZXRtEWbMkNpIAD9bL_0_Bh6eI_k-HJjI6RZyylLuDODNfn2GR5tlw070-sz4oudnM__E6cwghDvNs6YC1TTNc61AfqeVV6JyaC8L7owdZK7RANE_Fq2j_Mxjb5caiqyKkmBb5i19jkIeNKMY" alt="Egyphs Entertainment" class="w-full h-full object-contain logo-3d-blend">
+      </div>
+    </section>
+
+    <!-- Bottom 3D Gem-Powered Loading Bar -->
+    <footer class="relative z-10 w-full max-w-xs flex flex-col items-center gap-3 pb-2">
+      <div class="w-full h-3 rounded-full gem-progress-track border border-amber-gold/40 p-0.5 overflow-hidden">
+        <div class="w-3/4 h-full rounded-full gem-progress-fill"></div>
+      </div>
+      <p class="text-xs text-cream/95 font-semibold">جاري فتح البوابات...</p>
+    </footer>
+  </main>
+
+
+</body></html>

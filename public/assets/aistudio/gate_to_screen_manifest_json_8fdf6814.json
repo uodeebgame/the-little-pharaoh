@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": {
+    "name": "The Little Pharaoh: Enchanted Gems",
+    "nameAr": "الفرعون الصغير",
+    "packageName": "com.egyphs.littlepharaoh",
+    "direction": "rtl",
+    "language": "ar",
+    "theme": "sanctuary-night-gold",
+    "exportTarget": "google-ai-studio",
+    "version": "1.0.0"
+  },
+  "screens": [
+    {
+      "id": "S-01",
+      "canonicalName": "S-01_Splash",
+      "routeKey": "SPLASH",
+      "htmlFile": "screens/game-c1-gems/SplashGameC1Gems.html",
+      "nodeId": "node_5593187115640495900",
+      "role": "Studio & game boot splash",
+      "pairedAssets": ["Ref_BrandIdentity"]
+    },
+    {
+      "id": "S-02",
+      "canonicalName": "S-02_Title",
+      "routeKey": "TITLE",
+      "htmlFile": "screens/game-c1-gems/TitleGameC1Gems.html",
+      "nodeId": "node_10165543771791351720",
+      "role": "Main title & entry menu",
+      "pairedAssets": ["Ref_GameLogo_EnchantedGems"]
+    },
+    {
+      "id": "S-03",
+      "canonicalName": "S-03_Story",
+      "routeKey": "STORY",
+      "htmlFile": "screens/game-c1-gems/S03Story.html",
+      "nodeId": "node_4336253260983300126",
+      "role": "Opening lore & Ished tree intro",
+      "pairedAssets": ["Ref_21GlyphSpecimen"]
+    },
+    {
+      "id": "S-04",
+      "canonicalName": "S-04_RouteMap",
+      "routeKey": "MAP",
+      "htmlFile": "screens/game-c1-gems/RouteMap.html",
+      "nodeId": "node_3826424072535721293",
+      "role": "Scrollable 10-gate pilgrimage map",
+      "pairedAssets": [
+        "GateBg-01_SheWhoTrembles",
+        "GateBg-02_StrongOfKnives",
+        "GateBg-03_TheFlame",
+        "GateBg-04_VeilOfOsiris",
+        "GateBg-05_HeWhoAdvances",
+        "GateBg-06_Valiant",
+        "GateBg-07_AweAndDread",
+        "GateBg-08_TheHorizon",
+        "GateBg-09_LoverOfHeat",
+        "GateBg-10_DwellerOfCavern"
+      ]
+    },
+    {
+      "id": "S-05",
+      "canonicalName": "S-05_LevelIntro",
+      "routeKey": "LEVEL_INTRO",
+      "htmlFile": "screens/game-c1-gems/S05LevelIntro.html",
+      "nodeId": "node_7489188579396217870",
+      "role": "Gate arrival & challenge briefing",
+      "pairedAssets": ["GateBg-XX"]
+    },
+    {
+      "id": "S-06",
+      "canonicalName": "S-06_Study",
+      "routeKey": "STUDY",
+      "htmlFile": "screens/game-c1-gems/StudyGrid.html",
+      "nodeId": "node_11130707665376827713",
+      "role": "Pattern memorization phase",
+      "pairedAssets": ["GateBg-XX", "BoardGrid-XX", "Ref_3DGemHierarchy"]
+    },
+    {
+      "id": "S-07",
+      "canonicalName": "S-07_Place",
+      "routeKey": "PLACE",
+      "htmlFile": "screens/game-c1-gems/PlaceGrid.html",
+      "nodeId": "node_9903664623527705651",
+      "role": "Gem placement & recall phase",
+      "pairedAssets": ["GateBg-XX", "BoardGrid-XX", "Ref_3DGemHierarchy"]
+    },
+    {
+      "id": "S-08",
+      "canonicalName": "S-08_LetterMap",
+      "routeKey": "LETTERS",
+      "htmlFile": "screens/game-c1-gems/LetterMap.html",
+      "nodeId": "node_13428299218816296288",
+      "role": "21-glyph cipher & letter mapping",
+      "pairedAssets": ["Ref_21GlyphSpecimen"]
+    },
+    {
+      "id": "S-09",
+      "canonicalName": "S-09_WordOrder",
+      "routeKey": "WORD",
+      "htmlFile": "screens/game-c1-gems/S09WordOrder.html",
+      "nodeId": "node_15173720289354282421",
+      "role": "Sacred word ordering & assembly",
+      "pairedAssets": ["Ref_21GlyphSpecimen"]
+    },
+    {
+      "id": "S-10",
+      "canonicalName": "S-10_GateCompose",
+      "routeKey": "GATE_COMPOSE",
+      "htmlFile": "screens/game-c1-gems/S10GateCompose.html",
+      "nodeId": "node_17757291459537512252",
+      "role": "Final gate incantation & lock seal",
+      "pairedAssets": ["GateBg-XX", "Ref_21GlyphSpecimen"]
+    },
+    {
+      "id": "S-11",
+      "canonicalName": "S-11_GateOpen",
+      "routeKey": "GATE_OPEN",
+      "htmlFile": "screens/game-c1-gems/S11GateOpen.html",
+      "nodeId": "node_7454588704595955335",
+      "role": "Gate unlock & victory transition",
+      "pairedAssets": ["GateBg-XX"]
+    },
+    {
+      "id": "S-12",
+      "canonicalName": "S-12_Book",
+      "routeKey": "BOOK",
+      "htmlFile": "screens/game-c1-gems/S12Book.html",
+      "nodeId": "node_8858934425737458584",
+      "role": "Book of the Dead codex & collected glyphs",
+      "pairedAssets": ["Ref_21GlyphSpecimen"]
+    },
+    {
+      "id": "S-13",
+      "canonicalName": "S-13_NameDoor",
+      "routeKey": "NAME_DOOR",
+      "htmlFile": "screens/game-c1-gems/S13NameDoor.html",
+      "nodeId": "node_14015969893641941965",
+      "role": "Speak or inscribe the gate's true name",
+      "pairedAssets": ["GateBg-XX"]
+    },
+    {
+      "id": "S-14",
+      "canonicalName": "S-14_ShenRing",
+      "routeKey": "RING",
+      "htmlFile": "screens/game-c1-gems/S14ShenRing.html",
+      "nodeId": "node_17671753972759335687",
+      "role": "Shen ring blessing & protection",
+      "pairedAssets": ["Ref_3DGemHierarchy"]
+    },
+    {
+      "id": "S-15",
+      "canonicalName": "S-15_Ending",
+      "routeKey": "ENDING",
+      "htmlFile": "screens/game-c1-gems/S15Ending.html",
+      "nodeId": "node_8465587645445525119",
+      "role": "Iunu summit & Ished tree finale",
+      "pairedAssets": ["GateBg-10_DwellerOfCavern"]
+    },
+    {
+      "id": "S-16",
+      "canonicalName": "S-16_Fail",
+      "routeKey": "FAIL",
+      "htmlFile": "screens/game-c1-gems/S16FailModal.html",
+      "nodeId": "node_12286611176749906748",
+      "role": "Attempt failed & retry modal",
+      "pairedAssets": ["Ref_3DGemHierarchy"]
+    },
+    {
+      "id": "S-17",
+      "canonicalName": "S-17_Settings",
+      "routeKey": "SETTINGS",
+      "htmlFile": "screens/game-c1-gems/S17Settings.html",
+      "nodeId": "node_7516235571633987846",
+      "role": "Audio, haptics & accessibility settings",
+      "pairedAssets": []
+    },
+    {
+      "id": "S-18",
+      "canonicalName": "S-18_MotherQueenOverlay",
+      "routeKey": "MOTHER_QUEEN",
+      "htmlFile": "screens/game-c1-gems/S18MotherQueen.html",
+      "nodeId": "node_17459577518708259806",
+      "role": "Mother Queen guidance & hint overlay",
+      "pairedAssets": []
+    }
+  ],
+  "references": [
+    {
+      "id": "Ref-01",
+      "canonicalName": "Ref_3DGemHierarchy",
+      "routeKey": "REF_GEMS",
+      "file": "images/glyphs_3d_gems_sheet.jpg",
+      "nodeId": "node_8529015324789003277",
+      "role": "3D gem & tile visual hierarchy sheet",
+      "usedInScreens": ["S-06", "S-07", "S-14", "S-16"]
+    },
+    {
+      "id": "Ref-02",
+      "canonicalName": "Ref_21GlyphSpecimen",
+      "routeKey": "REF_GLYPHS",
+      "file": "html/GlyphSpecimenSheet.html",
+      "nodeId": "node_1921067669323292711",
+      "role": "21 hieroglyphic letter specimen sheet",
+      "usedInScreens": ["S-03", "S-08", "S-09", "S-10", "S-12"]
+    },
+    {
+      "id": "Ref-03",
+      "canonicalName": "Ref_BrandIdentity",
+      "routeKey": "REF_BRAND",
+      "file": "html/BrandIdentity.html",
+      "nodeId": "node_6542947901452845386",
+      "role": "Egyphs studio brand & palette guide",
+      "usedInScreens": ["S-01", "S-02"]
+    },
+    {
+      "id": "Ref-04",
+      "canonicalName": "Ref_GameLogo_EnchantedGems",
+      "routeKey": "REF_LOGO",
+      "file": "images/game_logo_c1_gems.jpg",
+      "nodeId": "node_9746356765871055181",
+      "role": "Enchanted Gems title emblem",
+      "usedInScreens": ["S-02"]
+    }
+  ],
+  "gates": [
+    {
+      "gateNumber": 1,
+      "id": "GATE_01",
+      "arabicName": "سيدة الرجفة",
+      "englishName": "She Who Trembles",
+      "background": {
+        "canonicalName": "GateBg-01_SheWhoTrembles",
+        "file": "images/gate_01_sayyidat_al_rajfa.jpg",
+        "nodeId": "node_18297665666399009327"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-01_TremblingThreshold",
+        "file": "images/board_01_sayyidat_al_rajfa.jpg",
+        "nodeId": "node_1136227083097748288"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 2,
+      "id": "GATE_02",
+      "arabicName": "قوية السكاكين",
+      "englishName": "Strong of Knives",
+      "background": {
+        "canonicalName": "GateBg-02_StrongOfKnives",
+        "file": "images/gate_02_qawiyat_al_sakakin.jpg",
+        "nodeId": "node_5613202049475139911"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-02_BladeCarvedSanctuary",
+        "file": "images/board_02_qawiyat_al_sakakin.jpg",
+        "nodeId": "node_4825356292825366111"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 3,
+      "id": "GATE_03",
+      "arabicName": "اللهب",
+      "englishName": "The Flame",
+      "background": {
+        "canonicalName": "GateBg-03_TheFlame",
+        "file": "images/gate_03_al_lahab.jpg",
+        "nodeId": "node_5733340800271549213"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-03_SacredBrazier",
+        "file": "images/board_03_al_lahab.jpg",
+        "nodeId": "node_3861071980978083687"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 4,
+      "id": "GATE_04",
+      "arabicName": "حجاب أوزير",
+      "englishName": "Veil of Osiris",
+      "background": {
+        "canonicalName": "GateBg-04_VeilOfOsiris",
+        "file": "images/gate_04_hijab_ozir.jpg",
+        "nodeId": "node_3602856312928217816"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-04_VeiledOsirian",
+        "file": "images/board_04_hijab_ozir.jpg",
+        "nodeId": "node_13644463547832174496"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 5,
+      "id": "GATE_05",
+      "arabicName": "المتقدم",
+      "englishName": "He Who Advances",
+      "background": {
+        "canonicalName": "GateBg-05_HeWhoAdvances",
+        "file": "images/gate_05_al_mutaqaddim.jpg",
+        "nodeId": "node_16009041797067398603"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-05_AdvancingCauseway",
+        "file": "images/board_05_al_mutaqaddim.jpg",
+        "nodeId": "node_5693123791426410414"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 6,
+      "id": "GATE_06",
+      "arabicName": "شجاع",
+      "englishName": "Valiant",
+      "background": {
+        "canonicalName": "GateBg-06_Valiant",
+        "file": "images/gate_06_shuja.jpg",
+        "nodeId": "node_15232508283673321707"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-06_ValiantFortress",
+        "file": "images/board_06_shuja.jpg",
+        "nodeId": "node_7071855498891586365"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 7,
+      "id": "GATE_07",
+      "arabicName": "الرهبة",
+      "englishName": "Awe and Dread",
+      "background": {
+        "canonicalName": "GateBg-07_AweAndDread",
+        "file": "images/gate_07_al_rahba.jpg",
+        "nodeId": "node_18440808937363136462"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-07_AweCliffTomb",
+        "file": "images/board_07_al_rahba.jpg",
+        "nodeId": "node_7067679112258961844"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 8,
+      "id": "GATE_08",
+      "arabicName": "الأفق",
+      "englishName": "The Horizon",
+      "background": {
+        "canonicalName": "GateBg-08_TheHorizon",
+        "file": "images/gate_08_al_ufuq.jpg",
+        "nodeId": "node_13285947054010164531"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-08_AkhetHorizon",
+        "file": "images/board_08_al_ufuq.jpg",
+        "nodeId": "node_11088867674330880389"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 9,
+      "id": "GATE_09",
+      "arabicName": "عاشق الحرارة",
+      "englishName": "Lover of Heat",
+      "background": {
+        "canonicalName": "GateBg-09_LoverOfHeat",
+        "file": "images/gate_09_ashiq_al_harara.jpg",
+        "nodeId": "node_9778236738191273729"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-09_SolarCourtyard",
+        "file": "images/board_09_ashiq_al_harara.jpg",
+        "nodeId": "node_9338114217408186435"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13"]
+    },
+    {
+      "gateNumber": 10,
+      "id": "GATE_10",
+      "arabicName": "ساكن الكهف",
+      "englishName": "Dweller of the Cavern",
+      "background": {
+        "canonicalName": "GateBg-10_DwellerOfCavern",
+        "file": "images/gate_10_sakin_al_kahf.jpg",
+        "nodeId": "node_15232508283673322508"
+      },
+      "boardGrid": {
+        "canonicalName": "BoardGrid-10_CavernOfIunu",
+        "file": "images/board_10_sakin_al_kahf.jpg",
+        "nodeId": "node_10591918022523836847"
+      },
+      "targetScreens": ["S-05", "S-06", "S-07", "S-10", "S-11", "S-13", "S-15"]
+    }
+  ]
+}

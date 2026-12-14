@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-04 خريطة الطريق — الفرعون الصغير</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night-950': '#090B1A',
+            'night-900': '#111633',
+            'night-800': '#1B234D',
+            'amber-gold': '#FFD166',
+            'cream': '#FFF8E7',
+          },
+          fontFamily: {
+            headline: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    .stela-open {
+      background: linear-gradient(180deg, rgba(16, 46, 42, 0.94) 0%, rgba(6, 22, 20, 0.98) 100%);
+      border: 1.5px solid rgba(255, 209, 102, 0.8);
+      box-shadow: inset 0 1px 1px rgba(255, 240, 180, 0.25), 0 6px 16px rgba(0, 0, 0, 0.8);
+    }
+    .stela-active {
+      background: linear-gradient(180deg, rgba(64, 42, 8, 0.96) 0%, rgba(24, 14, 2, 0.98) 100%);
+      border: 2px solid #FFD166;
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.65), 0 8px 18px rgba(0, 0, 0, 0.85);
+    }
+    .stela-broken {
+      background: linear-gradient(180deg, rgba(68, 10, 12, 0.95) 0%, rgba(28, 4, 6, 0.98) 100%);
+      border: 1.5px solid #F87171;
+      box-shadow: 0 0 16px rgba(248, 113, 113, 0.45), 0 6px 14px rgba(0, 0, 0, 0.8);
+    }
+    .stela-locked {
+      background: linear-gradient(180deg, rgba(7, 28, 32, 0.92) 0%, rgba(4, 15, 18, 0.96) 100%);
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+    }
+    .geo-marker {
+      background: rgba(4, 22, 26, 0.84);
+      border: 1px solid rgba(125, 240, 250, 0.4);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    }
+    @keyframes gemPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.75)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 20px rgba(255, 209, 102, 1)); }
+    }
+    .gem-pulse { animation: gemPulse 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .gem-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-night-950 text-cream font-body antialiased overflow-x-hidden w-full">
+  <!-- Shared 3D Faceted Gem Defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"></stop>
+        <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.16"></stop>
+        <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0.24"></stop>
+      </linearGradient>
+      <linearGradient id="emerald-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#70FFAD"></stop><stop offset="50%" stop-color="#19B54F"></stop><stop offset="100%" stop-color="#075220"></stop></linearGradient>
+      <radialGradient id="emerald-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#69F59E"></stop><stop offset="55%" stop-color="#149640"></stop><stop offset="100%" stop-color="#084F20"></stop></radialGradient>
+      <linearGradient id="amber-base" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF08A"></stop><stop offset="50%" stop-color="#FFA600"></stop><stop offset="100%" stop-color="#8C4200"></stop></linearGradient>
+      <radialGradient id="amber-table" cx="42%" cy="38%" r="62%"><stop offset="0%" stop-color="#FFE675"></stop><stop offset="55%" stop-color="#E68A00"></stop><stop offset="100%" stop-color="#8F4300"></stop></radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Tall Scrollable Ancient Egyptian Land Map (390 x 2100) -->
+  <main class="relative w-full max-w-md mx-auto h-[2100px] bg-night-950 overflow-hidden">
+    <!-- 3 Seamless Vertical Landscape Regions (North Iunu -> Mid Pyramids -> South Nile) -->
+    <div class="absolute inset-0 flex flex-col pointer-events-none" aria-hidden="true">
+      <div class="relative w-full h-[700px] shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDospDWHDdWrdGcdwLy76IpIMXt5EpbA5k_Db0Ft8BjLYBNWJ8NeqhmqI6mTwmZexNa-BxyiVQ18e_rV8g1PifJb-KQZVHawGbfJUOnOHahh_uJryPaDgdYkH-noh3DMqOFOkQ29wISXtMAg417S_Tzgy6bV0vbE14I6hQTVwWU6LGLyGSXzkqq0WrNKLTK1hg6xN8u_T8hBqqo_OuGlbJaUz0rzOPA9hikGNhf5_K8CxGsBMQktKcPg2SsC_4" alt class="w-full h-full object-cover object-center">
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#05262A] via-[#05262A]/60 to-transparent"></div>
+      </div>
+      <div class="relative w-full h-[700px] shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmLGgHaWOKlbDpAhE1tVVqd-knP0I_i_a4Er7lbHuUjHOK9ZtYibha68lZ8Q8TKvhdFYt5S9eDEnxiDdRab3HuDwUOjJrDdFxrIrim6XnCrFSc2TzH-I_wGN9ISmfcjk42X02cXU-X1E-_vHUViSu8U2-GJ-tOOt-lra6-lIUuF7v8bM5VrEKve6xZWYexE8aH2UIH6kBttv8zGIwQTxanmzhZSzy1FB4JLpMFjpOVaHHKVL8QFNARjt-lsFxArA" alt class="w-full h-full object-cover object-center">
+        <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#05262A] via-[#05262A]/55 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#05262A] via-[#05262A]/60 to-transparent"></div>
+      </div>
+      <div class="relative w-full h-[700px] shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdM0iEk_-cpOlsSrmWeMR5zvh9mMrnSW5mqwTvgXalEzWCeXzyVcUVfpdUfGPr8u1c05VdWcdecs50nkZkCoTbVs46baGgY1-H8g3A2Wx80ur7WgyXtrJyKu3F5UEVYZA_cBC5LT3pvZuqBmjnF1jdMQNpiHTjXQdAvPq_1-S0N8t3HVEWn1bIaL6fP00IHJcdkB3rKAQP1jFhAH9VUd1D5whAGOghfEFcyaFcv2PJ1yq_HGEHnfyejx_cvHY" alt class="w-full h-full object-cover object-center">
+        <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#05262A] via-[#05262A]/55 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Continuous Winding Golden Pilgrimage Road (Stops at Gate 4 Red Break, NO Ghost Path Beyond) -->
+    <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 390 2100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <filter id="roadGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="blur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+        <linearGradient id="goldPath" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#F3982F"></stop>
+          <stop offset="55%" stop-color="#FFD166"></stop>
+          <stop offset="100%" stop-color="#FFF2B2"></stop>
+        </linearGradient>
+      </defs>
+
+      <!-- Active & Completed Winding Road: Gate 1 (1800) -> Gate 2 (1620) -> Gate 3 (1120) -> Break before Gate 4 (1035) -->
+      <path d="M 225 1810 C 265 1740, 295 1680, 260 1620 C 225 1560, 155 1470, 145 1350 C 135 1230, 80 1190, 96 1120 C 112 1065, 200 1055, 255 1038" fill="none" stroke="url(#goldPath)" stroke-width="5" stroke-linecap="round" filter="url(#roadGlow)"></path>
+
+      <!-- Red Break / Stop Mark at Gate 4 (No path drawn past this point) -->
+      <g transform="translate(260, 1036)">
+        <circle r="13" fill="#450A0A" stroke="#F87171" stroke-width="2.5"></circle>
+        <path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#FECACA" stroke-width="2.4" stroke-linecap="round"></path>
+      </g>
+    </svg>
+
+    <!-- In-World Carved Stone Stelae & Geographic Landmarks (Zero Floating HUD Bars) -->
+    <section class="relative w-full h-full z-20" aria-label="معالم أرض مصر المقدسة">
+
+      <!-- NORTHERN SUMMIT: أونو & شجرة الإشيد -->
+      <div class="absolute top-24 left-8 flex flex-col items-start gap-1">
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-extrabold text-amber-gold">أونو</span>
+      </div>
+      <div class="absolute top-52 right-6 flex flex-col items-end gap-1">
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-amber-gold">شجرة الإشيد (مغلقة · ٣١ وصلة)</span>
+      </div>
+
+      <!-- 10. ساكن الكهف (Upper Cliff Chamber Left) -->
+      <div class="absolute top-[270px] left-6 flex items-center gap-2">
+        <span class="w-4 h-4 rounded-full bg-[#092429] border border-amber-gold/45 shrink-0"></span>
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-slate-200">١٠. ساكن الكهف</span>
+      </div>
+
+      <!-- 9. عاشق الحرارة (Upper Rock Tomb Right) -->
+      <div class="absolute top-[395px] right-6 flex items-center gap-2">
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-slate-200">٩. عاشق الحرارة</span>
+        <span class="w-4 h-4 rounded-full bg-[#092429] border border-amber-gold/45 shrink-0"></span>
+      </div>
+
+      <!-- 8. الأفق (Lower Cliff Obelisk Court Left) -->
+      <div class="absolute top-[505px] left-8 flex items-center gap-2">
+        <span class="w-4 h-4 rounded-full bg-[#092429] border border-amber-gold/45 shrink-0"></span>
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-slate-200">٨. الأفق</span>
+      </div>
+
+      <!-- 7. الرهبة (Cliff Stairway Right) -->
+      <div class="absolute top-[595px] right-8 flex items-center gap-2">
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-slate-200">٧. الرهبة</span>
+        <span class="w-4 h-4 rounded-full bg-[#092429] border border-amber-gold/45 shrink-0"></span>
+      </div>
+
+      <!-- 6. شجاع (Great Golden-Capped Pyramid Right) -->
+      <div class="absolute top-[865px] right-6 flex items-center gap-2">
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-slate-200">٦. شجاع</span>
+        <span class="w-4 h-4 rounded-full bg-[#092429] border border-amber-gold/45 shrink-0"></span>
+      </div>
+
+      <!-- 5. المتقدم (Twin Pyramid Left) -->
+      <div class="absolute top-[945px] left-6 flex items-center gap-2">
+        <span class="w-4 h-4 rounded-full bg-[#092429] border border-amber-gold/45 shrink-0"></span>
+        <span class="stela-locked px-3 py-1 rounded-lg font-headline text-xs font-bold text-slate-200">٥. المتقدم</span>
+      </div>
+
+      <!-- 4. حجاب أوزير (BROKEN / BLOCKED CAUSEWAY SHRINE) -->
+      <div class="absolute top-[1020px] right-5 flex items-center gap-2">
+        <span class="stela-broken px-3 py-1.5 rounded-lg font-headline text-xs font-bold text-red-200">٤. حجاب أوزير · مسار مقطوع</span>
+      </div>
+
+      <!-- 3. اللهب (ACTIVE GATE — 3D Faceted Amber Gem Node on Stepped Pyramid) -->
+      <button type="button" class="absolute top-[1100px] left-5 flex items-center gap-2.5">
+        <div class="w-11 h-11 shrink-0 gem-pulse">
+          <svg class="w-full h-full" viewBox="0 0 116 116">
+            <rect x="2" y="2" width="112" height="112" rx="22" fill="url(#amber-base)"></rect>
+            <polygon points="20,4 96,4 86,16 30,16" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="4,20 16,30 16,86 4,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="112,20 112,96 100,86 100,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,112 30,100 86,100 96,112" fill="#000000" fill-opacity="0.48"></polygon>
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#amber-table)"></rect>
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#glassShine)"></rect>
+            <path d="M92 18 L93.5 22 L97.5 23.5 L93.5 25 L92 29 L90.5 25 L86.5 23.5 L90.5 22 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+          </svg>
+        </div>
+        <span class="stela-active px-3 py-1.5 rounded-lg font-headline text-xs font-extrabold text-amber-gold">٣. اللهب · العب ٢/٥</span>
+      </button>
+
+      <!-- 2. قوية السكاكين (COMPLETED GATE — 3D Faceted Emerald Gem Node at North Temple) -->
+      <button type="button" class="absolute top-[1600px] right-5 flex items-center gap-2.5">
+        <span class="stela-open px-3 py-1.5 rounded-lg font-headline text-xs font-bold text-cream">٢. قوية السكاكين ★★☆</span>
+        <div class="w-10 h-10 shrink-0 drop-shadow-[0_0_12px_rgba(34,211,95,0.6)]">
+          <svg class="w-full h-full" viewBox="0 0 116 116">
+            <rect x="2" y="2" width="112" height="112" rx="22" fill="url(#emerald-base)"></rect>
+            <polygon points="20,4 96,4 86,16 30,16" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="4,20 16,30 16,86 4,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="112,20 112,96 100,86 100,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,112 30,100 86,100 96,112" fill="#000000" fill-opacity="0.48"></polygon>
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#emerald-table)"></rect>
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#glassShine)"></rect>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 1. سيدة الرجفة (COMPLETED GATE — 3D Faceted Emerald Gem Node at Pylon Temple) -->
+      <button type="button" class="absolute top-[1790px] right-6 flex items-center gap-2.5">
+        <span class="stela-open px-3 py-1.5 rounded-lg font-headline text-xs font-bold text-cream">١. سيدة الرجفة ★★★</span>
+        <div class="w-10 h-10 shrink-0 drop-shadow-[0_0_12px_rgba(34,211,95,0.6)]">
+          <svg class="w-full h-full" viewBox="0 0 116 116">
+            <rect x="2" y="2" width="112" height="112" rx="22" fill="url(#emerald-base)"></rect>
+            <polygon points="20,4 96,4 86,16 30,16" fill="#FFFFFF" fill-opacity="0.46"></polygon>
+            <polygon points="4,20 16,30 16,86 4,96" fill="#FFFFFF" fill-opacity="0.26"></polygon>
+            <polygon points="112,20 112,96 100,86 100,30" fill="#000000" fill-opacity="0.26"></polygon>
+            <polygon points="20,112 30,100 86,100 96,112" fill="#000000" fill-opacity="0.48"></polygon>
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#emerald-table)"></rect>
+            <rect x="15" y="15" width="86" height="86" rx="14" fill="url(#glassShine)"></rect>
+          </svg>
+        </div>
+      </button>
+
+      <!-- Geographic Marker: النيل -->
+      <div class="absolute top-[1850px] left-6">
+        <span class="geo-marker px-3 py-1 rounded-full font-headline text-xs font-bold text-cyan-200">النيل</span>
+      </div>
+
+      <!-- In-World Carved Stone Tablets at Southern Courtyard Base (No Floating App Bars) -->
+      <div class="absolute bottom-8 inset-x-5 flex items-center justify-between gap-3">
+        <button type="button" class="min-h-12 px-4 stela-open rounded-xl font-headline text-xs font-bold text-cream">
+          خريطة الحروف
+        </button>
+        <button type="button" class="min-h-12 px-4 stela-open rounded-xl font-headline text-xs font-bold text-amber-gold">
+          الكتاب
+        </button>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

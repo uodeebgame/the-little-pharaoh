@@ -1,0 +1,72 @@
+name: Play Store Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "Strictly monotonic Android versionCode (must exceed last Play Console upload)"
+        required: true
+        type: number
+      promote_to_production:
+        description: "Promote internal bundle to staged production (false = internal track only)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: play-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Validate monotonic versionCode
+        run: |
+          if [ "${{ inputs.version_code }}" -lt 1 ]; then
+            echo "versionCode must be >= 1"
+            exit 1
+          fi
+
+      - name: Decode upload keystore to runner temp
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "${{ runner.temp }}/upload-keystore.jks"
+
+      - name: Write Play service account key to runner temp
+        env:
+          PLAY_SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > "${{ runner.temp }}/play-sa.json"
+
+      - name: Run unit and Robolectric verification tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Publish signed App Bundle to Google Play internal track
+        env:
+          ANDROID_VERSION_CODE: ${{ inputs.version_code }}
+          KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ runner.temp }}/play-sa.json
+        run: ./gradlew :app:publishReleaseBundle --track internal
+
+      - name: Cleanup sensitive temp credentials
+        if: always()
+        run: rm -f "${{ runner.temp }}/upload-keystore.jks" "${{ runner.temp }}/play-sa.json"

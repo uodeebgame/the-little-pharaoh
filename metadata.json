@@ -1,0 +1,6 @@
+{
+  "name": "الفرعون الصغير",
+  "description": "لعبة ألغاز وذاكرة فرعونية ثلاثية الأبعاد عبر ١٠ بوابات و٥٠ مرحلة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="overflow-x-hidden"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-16 Fail Modal — الفرعون الصغير</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'temple-950': '#070B19',
+            'temple-900': '#0D1428',
+            'temple-800': '#141D36',
+            'gold-400': '#F5C542',
+            'gold-600': '#D49B2A',
+            'parchment': '#F6EFE0',
+          },
+          fontFamily: {
+            headline: ['"Noto Kufi Arabic"', 'sans-serif'],
+            body: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;family=Noto+Kufi+Arabic:wght@700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    .gem-btn-gold {
+      background: linear-gradient(180deg, #F5C542 0%, #D49B2A 68%, #9A6B12 100%);
+      border: 1.5px solid #FFE89E;
+      box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(90, 52, 0, 0.45), 0 4px 0 #704905, 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+    .gem-btn-amethyst {
+      background: linear-gradient(180deg, #6E3FA3 0%, #4A2375 65%, #2B104A 100%);
+      border: 1.5px solid rgba(227, 194, 255, 0.55);
+      box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.25), inset 0 -3px 5px rgba(22, 4, 43, 0.7), 0 4px 0 #1C0736, 0 8px 18px rgba(0, 0, 0, 0.5);
+    }
+    .modal-card {
+      background: linear-gradient(165deg, #141D36 0%, #0D1428 100%);
+      border: 2px solid rgba(245, 197, 66, 0.55);
+      box-shadow: inset 0 1px 0 rgba(245, 197, 66, 0.25), 0 24px 54px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-temple-950 text-parchment font-body antialiased overflow-x-hidden w-full">
+  <main class="relative overflow-hidden min-h-[884px] w-full max-w-md mx-auto bg-temple-950 flex items-center justify-center px-5 py-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Dimmed Gate 1 Backdrop -->
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVM3OqtNP49z-TfPqCi8NuPyFbng-rTsTSX-sidsJa5msNSk1_iiqXiOc3FnzG5GOSKH8P_XUgTAa2jZfgeFmUQHrds3Jw85z_4sr7qtwC3HpV8bgiIRqdi28sJy4Fvt1rIszRWnw4ToCWkP9wX-7HbSz8F7nNRR5Lsb-YKEYs6a7Mh3dbuiBdpfyqa2VXX2TDr5ynizY2EWGIpSkTUkAHoQNeqSUhfNnLDbK5Uk5elhwsUEV70eeiDXe--j-2WMjnV8I" alt class="w-full h-full object-cover opacity-30">
+      <div class="absolute inset-0 bg-temple-950/80"></div>
+    </div>
+
+    <!-- Centered Fail Modal -->
+    <section class="relative z-10 modal-card rounded-3xl p-6 w-full flex flex-col items-center text-center gap-5" role="dialog" aria-labelledby="fail-title">
+      <!-- Broken Thread Emblem -->
+      <div class="w-16 h-16 rounded-2xl bg-rose-950/80 border-2 border-rose-400/70 flex items-center justify-center shadow-[0_0_24px_rgba(244,63,94,0.35)]">
+        <svg class="w-8 h-8 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <p class="text-xs font-bold text-gold-400">البوابة ١ · سيدة الرجفة</p>
+        <h1 id="fail-title" class="font-headline text-2xl font-extrabold text-parchment">الوقت خلص، الخيط اتقطع</h1>
+        <p class="text-sm text-slate-300">لم تُحفظ الكلمة أو الختم في هذه المحاولة</p>
+      </div>
+
+      <!-- Attempt Summary -->
+      <div class="w-full grid grid-cols-2 gap-2.5 text-xs">
+        <div class="rounded-xl bg-temple-950/80 border border-gold-400/25 py-2.5 px-3 flex flex-col gap-0.5">
+          <span class="text-slate-400">الجواهر الموضوعة</span>
+          <span class="font-headline text-base font-extrabold text-parchment tabular-nums">٢ / ٤</span>
+        </div>
+        <div class="rounded-xl bg-temple-950/80 border border-gold-400/25 py-2.5 px-3 flex flex-col gap-0.5">
+          <span class="text-slate-400">الأخطاء</span>
+          <span class="font-headline text-base font-extrabold text-rose-300 tabular-nums">١ / ٣</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="w-full flex flex-col gap-3">
+        <button type="button" class="min-h-12 w-full gem-btn-gold rounded-xl font-headline text-base font-extrabold text-temple-950 flex items-center justify-center">
+          جرّب تاني
+        </button>
+
+        <button type="button" class="min-h-12 w-full gem-btn-amethyst rounded-xl font-headline text-sm font-bold text-white flex items-center justify-center gap-2">
+          <span>اتفرج على إعلان +٣٠ ثانية</span>
+        </button>
+
+        <button type="button" class="min-h-11 w-full rounded-xl text-sm font-bold text-slate-300 hover:text-parchment">
+          العودة إلى الطريق
+        </button>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>
