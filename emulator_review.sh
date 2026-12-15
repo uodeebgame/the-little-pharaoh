@@ -71,13 +71,14 @@ try:
 except Exception:
     sys.exit(0)
 for n in root.iter('node'):
-    txt = (n.get('text') or '') + '|' + (n.get('content-desc') or '')
-    if pat.search(txt):
+    for field in (n.get('text') or '', n.get('content-desc') or ''):
+        if not field or not pat.search(field):
+            continue
         m = re.match(r'\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', n.get('bounds') or '')
         if m:
             x1, y1, x2, y2 = map(int, m.groups())
             print((x1 + x2) // 2, (y1 + y2) // 2)
-            break
+            sys.exit(0)
 PY
 )
   if [ -z "$xy" ]; then echo "NOMATCH [$pat]"; return 1; fi
@@ -88,9 +89,9 @@ PY
 }
 
 adb shell am start -n com.egyphs.littlepharaoh/.MainActivity
-sleep 1
+sleep 2
 shot 01_splash
-sleep 3
+sleep 8
 shot 02_title; dump 02_title; echo "TEXTS 02: $(ui_texts 02_title)"
 
 tap_text 'ابدأ الطريق|كمّل من البوابة' || tap_at 540 1500
@@ -104,7 +105,14 @@ shot 05_story_3
 tap_text 'تخطّي'; sleep 2
 shot 06_route_map; dump 06_route_map; echo "TEXTS 06: $(ui_texts 06_route_map)"
 
-tap_text '^1\. ' || tap_text 'أحمر'
+FOUND=0
+for _ in $(seq 1 8); do
+  if tap_text '^1\.'; then FOUND=1; break; fi
+  echo "gate 1 not on screen, scrolling"
+  adb shell input swipe 540 1800 540 700 250
+  sleep 1
+done
+echo "gate1 tapped=$FOUND"
 sleep 2
 shot 07_level_intro; dump 07_level_intro; echo "TEXTS 07: $(ui_texts 07_level_intro)"
 
@@ -122,10 +130,10 @@ shot 09_place; dump 09_place; echo "TEXTS 09: $(ui_texts 09_place)"
 tap_text 'نظرة'; sleep 1
 shot 10_place_peek
 
-SIZE=$(adb shell wm size | tr -d '\r' | awk -F'[: x]+' '{print $2, $3}' | tail -1)
-W=$(echo "$SIZE" | cut -d' ' -f1); H=$(echo "$SIZE" | cut -d' ' -f2)
+SIZE=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1)
+W=${SIZE%x*}; H=${SIZE#*x}
 echo "W=$W H=$H"
-tap_at $((W / 2)) $((H - 260))
+tap_text 'جوهرة هيروغليفية' || tap_at $((W / 2)) $((H - 300))
 shot 11_tray_tile_tapped
 tap_at $((W / 2)) $((H / 2))
 shot 12_board_cell_tapped; dump 12_board_cell_tapped; echo "TEXTS 12: $(ui_texts 12_board_cell_tapped)"
