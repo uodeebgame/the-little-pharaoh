@@ -84,7 +84,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan review-artifacts-build
           git rm -rf . > /dev/null 2>&1 || true
-          cp -r artifacts ./artifacts
           git add -A
           git commit -m "review artifacts run ${GITHUB_RUN_NUMBER}" || echo "nothing to commit"
           git push -f origin HEAD:review-artifacts
