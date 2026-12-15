@@ -133,13 +133,22 @@ shot 10_place_peek
 SIZE=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1)
 W=${SIZE%x*}; H=${SIZE#*x}
 echo "W=$W H=$H"
-tap_text 'جوهرة هيروغليفية' || tap_at $((W / 2)) $((H - 300))
-shot 11_tray_tile_tapped
-tap_at $((W / 2)) $((H / 2))
-shot 12_board_cell_tapped; dump 12_board_cell_tapped; echo "TEXTS 12: $(ui_texts 12_board_cell_tapped)"
+tap_text 'يد|ذراع|قطعة قماش مطوية|مأوى من قصب|قصب مضاعف'
+shot 11_tray_tile_selected
+tap_at $((W / 2)) 900
+sleep 1
+shot 12_cell_tapped; dump 12_cell_tapped; echo "TEXTS 12: $(ui_texts 12_cell_tapped)"
+
+for _ in $(seq 1 40); do
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+  adb pull /sdcard/ui.xml /tmp/ui.xml > /dev/null 2>&1
+  if grep -q 'جرّب تاني' /tmp/ui.xml; then break; fi
+  sleep 2
+done
+shot 13_fail_screen; dump 13_fail_screen; echo "TEXTS 13: $(ui_texts 13_fail_screen)"
 
 tap_text 'الخريطة'; sleep 2
-shot 13_back_to_map
+shot 13b_back_to_map
 
 tap_text 'الكتاب'; sleep 2
 shot 14_book_overlay; dump 14_book_overlay; echo "TEXTS 14: $(ui_texts 14_book_overlay)"
