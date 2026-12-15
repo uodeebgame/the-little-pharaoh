@@ -15,5 +15,13 @@
 .cxx
 local.properties
 .env
+.env.*
+!.env.example
 debug.keystore
+# Secrets & signing — never commit (studio standard)
+*.keystore
+*.jks
+google-services.json
+play-*.json
+*service-account*.json
 .android-preview/

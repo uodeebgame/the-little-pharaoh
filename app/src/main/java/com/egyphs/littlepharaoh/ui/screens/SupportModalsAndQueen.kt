@@ -30,6 +30,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -43,6 +44,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -72,6 +77,7 @@ import com.egyphs.littlepharaoh.ui.theme.PharaohTextStyles
 @Composable
 fun FailScreen(
     reasonKey: String,
+    gateId: Int,
     blessingsRemaining: Int,
     reduceMotion: Boolean,
     onRetry: () -> Unit,
@@ -86,7 +92,12 @@ fun FailScreen(
             .background(PharaohColors.Teal900)
             .testTag("fail_screen")
     ) {
-        TempleBackdropLayer(backdropRes = R.drawable.gate_bg_04, reduceMotion = reduceMotion, dimAlpha = 0.85f)
+        // Current gate's exact Stitch background (was hardcoded to gate 4 for every gate).
+        TempleBackdropLayer(
+            backdropRes = ArabicContentPack.gateById(gateId).bgDrawableRes,
+            reduceMotion = reduceMotion,
+            dimAlpha = 0.85f
+        )
 
         Column(
             modifier = Modifier
@@ -205,6 +216,7 @@ fun SettingsScreen(
     onToggleSound: (Boolean) -> Unit,
     onToggleMusic: (Boolean) -> Unit,
     onToggleReduceMotion: (Boolean) -> Unit,
+    onNewGame: () -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler { onBack() }
@@ -212,6 +224,8 @@ fun SettingsScreen(
     LaunchedEffect(Unit) {
         onLoadCatalog()
     }
+
+    var showNewGameConfirm by remember { mutableStateOf(false) }
 
     Box(
         modifier = Modifier
@@ -409,6 +423,79 @@ fun SettingsScreen(
                         }
                     }
                 }
+            }
+
+            // Start-over entry (moved from the removed Title screen; decision D3 follow-up)
+            Surface(
+                color = PharaohColors.Teal850,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, PharaohColors.ErrorFill.copy(alpha = 0.7f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 540.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "لعبة جديدة",
+                        style = PharaohTextStyles.BodyStrong,
+                        color = PharaohColors.Ink100
+                    )
+                    Text(
+                        text = "يمسح كل التقدّم والنقاط والبوابات المفتوحة، ويبدأ المغامرة من البداية.",
+                        style = PharaohTextStyles.Caption,
+                        color = PharaohColors.Ink300
+                    )
+                    OutlinedButton(
+                        onClick = { showNewGameConfirm = true },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .testTag("settings_new_game_button")
+                    ) {
+                        Text("ابدأ لعبة جديدة", color = PharaohColors.ErrorText)
+                    }
+                }
+            }
+
+            if (showNewGameConfirm) {
+                AlertDialog(
+                    onDismissRequest = { showNewGameConfirm = false },
+                    containerColor = PharaohColors.Teal850,
+                    titleContentColor = PharaohColors.Gold500,
+                    textContentColor = PharaohColors.Ink100,
+                    title = {
+                        Text("لعبة جديدة؟", style = PharaohTextStyles.SectionTitle)
+                    },
+                    text = {
+                        Text(
+                            text = "سيتم حذف كل التقدّم نهائياً والبدء من القصة من جديد. هل أنت متأكد؟",
+                            style = PharaohTextStyles.Body,
+                            color = PharaohColors.Ink100
+                        )
+                    },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                showNewGameConfirm = false
+                                onNewGame()
+                            },
+                            modifier = Modifier.testTag("settings_new_game_confirm_button")
+                        ) {
+                            Text("ابدأ من جديد", color = PharaohColors.ErrorText)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(
+                            onClick = { showNewGameConfirm = false },
+                            modifier = Modifier.testTag("settings_new_game_cancel_button")
+                        ) {
+                            Text("إلغاء", color = PharaohColors.Gold500)
+                        }
+                    }
+                )
             }
         }
     }

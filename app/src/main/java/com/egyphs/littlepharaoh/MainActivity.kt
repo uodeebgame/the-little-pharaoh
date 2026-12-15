@@ -5,7 +5,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.egyphs.littlepharaoh.ui.screens.AboutDialog
 import com.egyphs.littlepharaoh.ui.screens.BookOverlayModal
 import com.egyphs.littlepharaoh.ui.screens.FailScreen
 import com.egyphs.littlepharaoh.ui.screens.GateComposeScreen
@@ -37,7 +46,6 @@ import com.egyphs.littlepharaoh.ui.screens.ShenRingAndEndingScreen
 import com.egyphs.littlepharaoh.ui.screens.SplashScreen
 import com.egyphs.littlepharaoh.ui.screens.StoryScreen
 import com.egyphs.littlepharaoh.ui.screens.StudyScreen
-import com.egyphs.littlepharaoh.ui.screens.TitleScreen
 import com.egyphs.littlepharaoh.ui.screens.WordOrderScreen
 import com.egyphs.littlepharaoh.ui.state.AppScreen
 import com.egyphs.littlepharaoh.ui.state.GameUiState
@@ -84,29 +92,24 @@ private fun LittlePharaohRoot(
     val reduceMotion = state.save.settings.reduceMotion
 
     Box(modifier = Modifier.fillMaxSize()) {
-        when (state.screen) {
+        AnimatedContent(
+            targetState = state.screen,
+            transitionSpec = {
+                if (reduceMotion) {
+                    EnterTransition.None togetherWith ExitTransition.None
+                } else {
+                    (fadeIn(animationSpec = tween(240)) +
+                        scaleIn(initialScale = 0.985f, animationSpec = tween(240))) togetherWith
+                        fadeOut(animationSpec = tween(180))
+                }
+            },
+            label = "screen_transition"
+        ) { screen ->
+        when (screen) {
             AppScreen.SPLASH -> {
                 SplashScreen(
-                    onSkipSplash = { viewModel.advanceFromSplash() }
-                )
-            }
-
-            AppScreen.TITLE -> {
-                val hasProgress = state.save.activeWords.isNotEmpty() ||
-                    state.save.gatesOpen.isNotEmpty() ||
-                    state.save.suspendedAttempt != null
-                TitleScreen(
-                    hasResumableProgress = hasProgress,
-                    resumeGateNumber = state.save.currentGate,
-                    reduceMotion = reduceMotion,
-                    aboutVisible = state.aboutVisible,
-                    startupBanner = state.startupBanner,
-                    onDismissBanner = { viewModel.dismissStartupBanner() },
-                    onPrimaryStartOrContinue = { viewModel.onStartOrContinueClicked() },
-                    onNewGame = { viewModel.startFreshNewGame() },
-                    onOpenLetterMap = { viewModel.openReadOnlyLetterMap(true) },
-                    onOpenSettings = { viewModel.openSettings() },
-                    onOpenAbout = { viewModel.openAboutDialog(it) }
+                    onSkipSplash = { viewModel.advanceFromSplash() },
+                    reduceMotion = reduceMotion
                 )
             }
 
@@ -124,7 +127,8 @@ private fun LittlePharaohRoot(
                     save = state.save,
                     all31SlotsSolved = state.all31SlotsSolved,
                     isReadOnlyTour = state.isReadOnlyTour,
-                    onBackToTitle = { viewModel.navigateToTitle() },
+                    reduceMotion = reduceMotion,
+                    onOpenAbout = { viewModel.openAboutDialog(it) },
                     onOpenGate = { gid -> viewModel.openGateFromMap(gid) },
                     onOpenBook = { viewModel.openBook(true) },
                     onOpenLetterMap = { viewModel.openReadOnlyLetterMap(true) },
@@ -245,6 +249,7 @@ private fun LittlePharaohRoot(
             AppScreen.FAIL -> {
                 FailScreen(
                     reasonKey = state.levelRun?.failReasonKey ?: "level.fail.time",
+                    gateId = state.levelRun?.level?.gateId ?: state.save.currentGate,
                     blessingsRemaining = state.blessingsRemaining,
                     reduceMotion = reduceMotion,
                     onRetry = { viewModel.retryFailedLevel() },
@@ -261,12 +266,19 @@ private fun LittlePharaohRoot(
                     onToggleSound = { viewModel.toggleSound(it) },
                     onToggleMusic = { viewModel.toggleMusic(it) },
                     onToggleReduceMotion = { viewModel.toggleReduceMotion(it) },
+                    onNewGame = { viewModel.startFreshNewGame() },
                     onBack = { viewModel.closeSettings() }
                 )
             }
         }
+        }
 
-        // Read-only Letter Map overlay from Title / Map (AC-S08-4 / P-49)
+        // About dialog from the route-map HUD (extracted from the removed Title screen)
+        if (state.aboutVisible) {
+            AboutDialog(onDismiss = { viewModel.openAboutDialog(false) })
+        }
+
+        // Read-only Letter Map overlay from Map (AC-S08-4 / P-49)
         if (state.letterMapReadOnlyVisible) {
             LetterMapScreen(
                 isReadOnly = true,

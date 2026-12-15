@@ -1,0 +1,38 @@
+{
+  "RED": {
+    "base": "#E84847",
+    "facetLight": "#FD878A",
+    "facetDark": "#960F1D",
+    "tiles": 2
+  },
+  "GOLD": {
+    "base": "#ECAF2E",
+    "facetLight": "#FEEC6F",
+    "facetDark": "#984D01",
+    "tiles": 3
+  },
+  "GREEN": {
+    "base": "#60C443",
+    "facetLight": "#B4FA7A",
+    "facetDark": "#136F0F",
+    "tiles": 2
+  },
+  "TURQUOISE": {
+    "base": "#35C8D9",
+    "facetLight": "#62F6F6",
+    "facetDark": "#055B69",
+    "tiles": 3
+  },
+  "BLUE": {
+    "base": "#3F98E6",
+    "facetLight": "#82DBFC",
+    "facetDark": "#133B8D",
+    "tiles": 4
+  },
+  "PURPLE": {
+    "base": "#B251CD",
+    "facetLight": "#F89AF6",
+    "facetDark": "#631271",
+    "tiles": 2
+  }
+}

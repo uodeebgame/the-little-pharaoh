@@ -26,7 +26,6 @@ import kotlinx.coroutines.launch
 
 enum class AppScreen {
     SPLASH,
-    TITLE,
     STORY,
     MAP,
     LEVEL_INTRO,
@@ -133,7 +132,7 @@ data class LevelRunState(
 
 data class GameUiState(
     val screen: AppScreen = AppScreen.SPLASH,
-    val previousNonLevelScreen: AppScreen = AppScreen.TITLE,
+    val previousNonLevelScreen: AppScreen = AppScreen.MAP,
     val save: SaveState = SaveState(),
     val isReadOnlyTour: Boolean = false,
     val startupBanner: String? = null,
@@ -222,11 +221,21 @@ class PharaohViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun advanceFromSplash() {
+        // Map is home (decision D3): splash goes straight to Story (first run)
+        // or the route map; a fresh suspended attempt resumes instead.
         splashJob?.cancel()
-        _uiState.update { state ->
-            if (state.screen == AppScreen.SPLASH) {
-                state.copy(screen = AppScreen.TITLE)
-            } else state
+        val state = _uiState.value
+        if (state.screen != AppScreen.SPLASH) return
+        val s = state.save
+        val suspended = s.suspendedAttempt
+        if (suspended != null && System.currentTimeMillis() - suspended.pausedAtEpochMs <= SaveRepository.RESUME_WINDOW_MS) {
+            resumeSuspendedAttempt(suspended)
+            return
+        }
+        if (!s.flags.storySeen) {
+            _uiState.update { it.copy(screen = AppScreen.STORY, storyShotIndex = 0) }
+        } else {
+            _uiState.update { it.copy(screen = AppScreen.MAP) }
         }
     }
 
@@ -342,18 +351,6 @@ class PharaohViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update {
             it.copy(
                 screen = AppScreen.MAP,
-                levelRun = null,
-                queen = QueenHintRequest(),
-                hudQueenLog = null
-            )
-        }
-    }
-
-    fun navigateToTitle() {
-        stopActiveJobs()
-        _uiState.update {
-            it.copy(
-                screen = AppScreen.TITLE,
                 levelRun = null,
                 queen = QueenHintRequest(),
                 hudQueenLog = null

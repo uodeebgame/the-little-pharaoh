@@ -791,22 +791,6 @@ private fun IunuEndingShotsView(
 ) {
     BackHandler { onSkip() }
 
-    val backdropRes = when (shotIndex) {
-        0 -> R.drawable.gate_bg_09
-        1 -> R.drawable.gate_bg_10
-        else -> R.drawable.gate_bg_01
-    }
-    val titleText = when (shotIndex) {
-        0 -> ArabicContentPack.text("ring.close")
-        1 -> ArabicContentPack.PHARAOH_NAME_DISPLAY
-        else -> ArabicContentPack.text("ending.line")
-    }
-    val captionText = when (shotIndex) {
-        0 -> "التفّت ضفيرتا الاسم حول حلقة الشن الذهبية وعاد النور إلى الممر."
-        1 -> "تحت شجرة الإشيد في إيونو، نُقش اسم سنفرو على الورق الخالد."
-        else -> "تبدّد السحر القديم؛ استعاد الملك الصغير اسمه وعاد لجسده على عرش مصر."
-    }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -814,11 +798,24 @@ private fun IunuEndingShotsView(
             .clickable(onClick = onNext)
             .testTag("ending_screen")
     ) {
-        TempleBackdropLayer(
-            backdropRes = backdropRes,
-            reduceMotion = reduceMotion,
-            dimAlpha = 0.60f
-        )
+        AnimatedContent(
+            targetState = shotIndex,
+            transitionSpec = {
+                fadeIn(animationSpec = tween(if (reduceMotion) 0 else 600)) togetherWith
+                    fadeOut(animationSpec = tween(if (reduceMotion) 0 else 600))
+            },
+            label = "ending_backdrop"
+        ) { idx ->
+            TempleBackdropLayer(
+                backdropRes = when (idx) {
+                    0 -> R.drawable.gate_bg_09
+                    1 -> R.drawable.gate_bg_10
+                    else -> R.drawable.gate_bg_01
+                },
+                reduceMotion = reduceMotion,
+                dimAlpha = 0.60f
+            )
+        }
 
         if (!reduceMotion) {
             FloatingTempleDustLayer(modifier = Modifier.fillMaxSize())
@@ -947,7 +944,11 @@ private fun IunuEndingShotsView(
                     }
 
                     Text(
-                        text = titleText,
+                        text = when (idx) {
+                            0 -> ArabicContentPack.text("ring.close")
+                            1 -> ArabicContentPack.PHARAOH_NAME_DISPLAY
+                            else -> ArabicContentPack.text("ending.line")
+                        },
                         style = PharaohTextStyles.Display,
                         color = PharaohColors.Gold500,
                         textAlign = TextAlign.Center
@@ -968,11 +969,24 @@ private fun IunuEndingShotsView(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     HorizontalDivider(color = PharaohColors.Gold500, thickness = 2.dp)
-                    Text(
-                        text = captionText,
-                        style = PharaohTextStyles.Body,
-                        color = PharaohColors.Ink100
-                    )
+                    AnimatedContent(
+                        targetState = shotIndex,
+                        transitionSpec = {
+                            fadeIn(animationSpec = tween(if (reduceMotion) 0 else 450)) togetherWith
+                                fadeOut(animationSpec = tween(if (reduceMotion) 0 else 450))
+                        },
+                        label = "ending_caption"
+                    ) { idx ->
+                        Text(
+                            text = when (idx) {
+                                0 -> "التفّت ضفيرتا الاسم حول حلقة الشن الذهبية وعاد النور إلى الممر."
+                                1 -> "تحت شجرة الإشيد في إيونو، نُقش اسم سنفرو على الورق الخالد."
+                                else -> "تبدّد السحر القديم؛ استعاد الملك الصغير اسمه وعاد لجسده على عرش مصر."
+                            },
+                            style = PharaohTextStyles.Body,
+                            color = PharaohColors.Ink100
+                        )
+                    }
                     Button(
                         onClick = onNext,
                         colors = ButtonDefaults.buttonColors(

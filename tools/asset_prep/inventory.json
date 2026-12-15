@@ -1,0 +1,558 @@
+{
+  "pairs": [
+    {
+      "stitch": "boardgrid_01_tremblingthreshold/screen.jpeg",
+      "stitch_sha256": "7425d7ed578cd2c8f1cb9e22c536e73d958fa74aac364069705a3ece356c2397",
+      "stitch_bytes": 1422908,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_01.jpg",
+      "repo_sha256": "ba28ecef718d5b2f85edded1d8712dc639b9b31b9e09cf695a0e18fa5df265b0",
+      "repo_bytes": 175440,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 31.015
+    },
+    {
+      "stitch": "boardgrid_02_bladecarvedsanctuary/screen.jpeg",
+      "stitch_sha256": "b9e88c281685fa01d56569a1e56e8af093f6b18476b5a2e4a6740aa87ea8290e",
+      "stitch_bytes": 1298983,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_02.jpg",
+      "repo_sha256": "983a58772bd4fa901fd179b09e4f550b17445fc6e4d62b63b7227ff6375a2b24",
+      "repo_bytes": 201582,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 27.956
+    },
+    {
+      "stitch": "boardgrid_03_sacredbrazier/screen.jpeg",
+      "stitch_sha256": "563d01540331527904b7abafed5e1421681dcdbfb46dff209f7ad3c3e1a2c1de",
+      "stitch_bytes": 1288386,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_03.jpg",
+      "repo_sha256": "fef3054198da2d0ef29590df812ab23ad6508a24a5830aa08cf4a0c39228766a",
+      "repo_bytes": 155952,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.806
+    },
+    {
+      "stitch": "boardgrid_04_veiledosirian/screen.jpeg",
+      "stitch_sha256": "f064fda1452cc04aeb24e9b67ae6a672239984e694e3646da8e9d4624063476a",
+      "stitch_bytes": 1352896,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_04.jpg",
+      "repo_sha256": "8ab6736fae31397ac69959e0f9f41c6e1fc65e959cee502407145de6eb9fab63",
+      "repo_bytes": 163066,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 47.426
+    },
+    {
+      "stitch": "boardgrid_05_advancingcauseway/screen.jpeg",
+      "stitch_sha256": "5df671dd86e20a00ecfecc8399e1b8899d1612f5d8a62f8b878b00f85c08db83",
+      "stitch_bytes": 1336398,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_05.jpg",
+      "repo_sha256": "723d1a83fc21d57ca71b55d71a236e66aa04dc2d66aba2c5b2b6d9e4f85c8167",
+      "repo_bytes": 186558,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 49.889
+    },
+    {
+      "stitch": "boardgrid_06_valiantfortress/screen.jpeg",
+      "stitch_sha256": "97089899c2b90fcbea07c410fbc8b884db4fc01b703513fcaf6ac17deda5b44e",
+      "stitch_bytes": 1574397,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_06.jpg",
+      "repo_sha256": "d60235c6bfc4a95caee5ac47d21a62f5fe35bde16d72410b1af08910f7f06d4d",
+      "repo_bytes": 172144,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 37.154
+    },
+    {
+      "stitch": "boardgrid_07_aweclifftomb/screen.jpeg",
+      "stitch_sha256": "5ee11ccda552bd71f43aad10cb6b2f680a3c4e5ac19afd83ad89a6856f90418e",
+      "stitch_bytes": 1542132,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_07.jpg",
+      "repo_sha256": "34882faf10a50e38f457115b29fa991c6499414366ab1b31d366ff6030e823c8",
+      "repo_bytes": 176184,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 49.827
+    },
+    {
+      "stitch": "boardgrid_08_akhethorizon/screen.jpeg",
+      "stitch_sha256": "e1402459f66f7abf4a44baf591e05faaccf386c018f378006d298c421069945a",
+      "stitch_bytes": 1324050,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_08.jpg",
+      "repo_sha256": "b6797573f4c202d7bb0de0d69cb601391551d2ab3a163edca4b274d8f694ecc0",
+      "repo_bytes": 153809,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.788
+    },
+    {
+      "stitch": "boardgrid_09_solarcourtyard/screen.jpeg",
+      "stitch_sha256": "e6f96d1b52d671ad736fd7d53e7ed3d8330d7d5a6db82a984d0dccc3131bf566",
+      "stitch_bytes": 1345665,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_09.jpg",
+      "repo_sha256": "6ac883d3951750d51eed97e5b383f64ba9393d4c2c27ff793b4788eea71c1b38",
+      "repo_bytes": 212774,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 43.119
+    },
+    {
+      "stitch": "boardgrid_10_cavernofiunu/screen.jpeg",
+      "stitch_sha256": "0f4f78b7901d565c3219d988365a945b74854c07e3d594467bb14405f7d4248f",
+      "stitch_bytes": 1465161,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "board_grid_10.jpg",
+      "repo_sha256": "ee8801e96a348ea170c17c3660b0b39118e72a5691f77114e8e2c089564617d4",
+      "repo_bytes": 173547,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 2.045
+    },
+    {
+      "stitch": "egyphs_logo_032250.png/screen.png",
+      "stitch_sha256": "0079bd7a3bfbda75e297b77f897edc132376e128032f451295c2ff68f8c7527f",
+      "stitch_bytes": 41621,
+      "format": "PNG",
+      "size": [
+        500,
+        500
+      ],
+      "mode": "RGBA",
+      "repo": "egyphs_studio_logo.png",
+      "repo_sha256": "0079bd7a3bfbda75e297b77f897edc132376e128032f451295c2ff68f8c7527f",
+      "repo_bytes": 41621,
+      "repo_probe": {
+        "format": "PNG",
+        "size": [
+          500,
+          500
+        ],
+        "mode": "RGBA"
+      },
+      "bytes_identical": true,
+      "mean_abs_diff": 0.0
+    },
+    {
+      "stitch": "gatebg_01_shewhotrembles/screen.jpeg",
+      "stitch_sha256": "a0b548eb5379e2d222ef7eecae25ce0abdfee19cab8b02aad7f2b696d7bcb55d",
+      "stitch_bytes": 1375891,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_01.jpg",
+      "repo_sha256": "d4e74350f0492dfe73af744870839bbf60d44bea0aa41e58ae0e73f92c84c326",
+      "repo_bytes": 133086,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 30.122
+    },
+    {
+      "stitch": "gatebg_02_strongofknives/screen.jpeg",
+      "stitch_sha256": "12096e84b458e935afbc0caeed0a64342b69cbb8218403c3400b65b9818eeab6",
+      "stitch_bytes": 1360567,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_02.jpg",
+      "repo_sha256": "26f48003f7b5a714cb77c7377d76038ffbdf3364a3b60304bc9a8f48dfd06ba3",
+      "repo_bytes": 127058,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.679
+    },
+    {
+      "stitch": "gatebg_03_theflame/screen.jpeg",
+      "stitch_sha256": "c892912209178a3cb5ee5d0542d473fde06bbd140e9c020d254909500eef0ab0",
+      "stitch_bytes": 1358790,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_03.jpg",
+      "repo_sha256": "aeb3529bf0df811ad5a0648631f480e3a188ccebce4a80934dce138eab864c51",
+      "repo_bytes": 114965,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 23.38
+    },
+    {
+      "stitch": "gatebg_04_veilofosiris/screen.jpeg",
+      "stitch_sha256": "9bdad2fb37917c655c304be023f0fb7c6a5ca9a2c4b703a47ea66eb03480910d",
+      "stitch_bytes": 1397288,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_04.jpg",
+      "repo_sha256": "2aa1ceba45877d989b1a6b262571bb455d31151127e34813d243ef559c994197",
+      "repo_bytes": 127440,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 27.463
+    },
+    {
+      "stitch": "gatebg_05_hewhoadvances/screen.jpeg",
+      "stitch_sha256": "7814228cf5aa6c0af35b7dad99a6561c5cce048950b9e0c0c11dc83b98bceeb9",
+      "stitch_bytes": 1398992,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_05.jpg",
+      "repo_sha256": "d99457fc7f87c8f7d500ccf65794a48439db82ac4c3b9108f703cadcdd19cadf",
+      "repo_bytes": 132652,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.736
+    },
+    {
+      "stitch": "gatebg_06_valiant/screen.jpeg",
+      "stitch_sha256": "4e7db91854d630e0907abca8c01fc5718aa2063306939c3c3807c5e12cdc3863",
+      "stitch_bytes": 1459944,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_06.jpg",
+      "repo_sha256": "a8032eaa09ebfcaa7ba372c6c0699b37da24241af1ea6cd0f1c8f0b870e7c937",
+      "repo_bytes": 145871,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.805
+    },
+    {
+      "stitch": "gatebg_07_aweanddread/screen.jpeg",
+      "stitch_sha256": "a8368c17214ca8782dab5be89de062f704975c1b0ecb1eae729bcaa2daf1f34d",
+      "stitch_bytes": 1344472,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_07.jpg",
+      "repo_sha256": "c4e84ddf24579482370352a1be9453b358bd2ced1d83befeb44318e4d4a8d890",
+      "repo_bytes": 144022,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 33.857
+    },
+    {
+      "stitch": "gatebg_08_thehorizon/screen.jpeg",
+      "stitch_sha256": "0c5825c390a87ebd630807affef90f0be598c52bbbee58e6237f2a0966e17716",
+      "stitch_bytes": 1154957,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_08.jpg",
+      "repo_sha256": "f02664129d97eab51fc617da5eb30306ce237589e8b550fdf4ced75239c58bef",
+      "repo_bytes": 85788,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.296
+    },
+    {
+      "stitch": "gatebg_09_loverofheat/screen.jpeg",
+      "stitch_sha256": "84ec40d2bd875e116a80c4014da82fa69e14e54ba197d5b11ef6c905edf0df31",
+      "stitch_bytes": 1317640,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_09.jpg",
+      "repo_sha256": "bc20b9b556fa37fdcd0a573780424aeecbe9083a3422736011572d131bcb80b7",
+      "repo_bytes": 119779,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 25.906
+    },
+    {
+      "stitch": "gatebg_10_dwellerofcavern/screen.jpeg",
+      "stitch_sha256": "2f03955a7aaa07ada15cbf1b48a11679214ae7ebe0e52ef982863d2547e2f377",
+      "stitch_bytes": 1466799,
+      "format": "PNG",
+      "size": [
+        768,
+        1376
+      ],
+      "mode": "RGB",
+      "repo": "gate_bg_10.jpg",
+      "repo_sha256": "c232d5fd7917f1a9d350ff75c577dabd6bb84b2c101b260f6c3bcc4f0561fa77",
+      "repo_bytes": 164161,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          768,
+          1376
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.928
+    },
+    {
+      "stitch": "ref_3dgemhierarchy/screen.jpeg",
+      "stitch_sha256": "6b9687e5b63f79d5a0e72fbdf0a3cb9c4f79a6b511d1cf18f5bc2e0d0025d924",
+      "stitch_bytes": 1428987,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "ref_gems_sheet.jpg",
+      "repo_sha256": "7afa65f78159e37ec1ae50a3b95d2f27c6e889813a1876e7091b29951fb113a0",
+      "repo_bytes": 187514,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 1.975
+    },
+    {
+      "stitch": "ref_gamelogo_enchantedgems/screen.jpeg",
+      "stitch_sha256": "95672a4d74cb5a84bbd7a6453c33370e901fae8bd7a80dcbb32212a1172ecabb",
+      "stitch_bytes": 1639168,
+      "format": "PNG",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "repo": "pharaoh_emblem.jpg",
+      "repo_sha256": "c5a102817c70b044f943ea84e2c4d8a41794c37b16851d79bdfabf4a7cae96f6",
+      "repo_bytes": 214886,
+      "repo_probe": {
+        "format": "JPEG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      "bytes_identical": false,
+      "mean_abs_diff": 2.397
+    }
+  ],
+  "unmapped_repo_assets": [],
+  "missing_count": 0
+}

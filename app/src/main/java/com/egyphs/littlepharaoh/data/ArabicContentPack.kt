@@ -45,58 +45,61 @@ object ArabicContentPack {
     fun wordToGlyphs(word: String): List<GlyphSpec> =
         word.mapNotNull { ch -> glyphByLetter[ch.toString()] }
 
-    // WCAG-verified per-tile ink contrast and permanently enabled geometric patterns (Design.md §3.2)
+    // Solid colors sampled from the exact Stitch gem sheet (tools/asset_prep/04_sample_colors.py).
+    // Per decision D1 (STITCH_ASSET_INTEGRATION_PLAN.md) study circles render solid —
+    // the geometric `pattern` field supersedes the old P-10 pattern mandate for circles;
+    // programmatic block tiles still draw it until the P4 sprite swap.
     val colours: List<GemPalette> = listOf(
         GemPalette(
             colorId = GemColorId.RED,
-            baseHex = 0xFFC0392B,
-            facetLightHex = 0xFFE8564A,
-            facetDarkHex = 0xFF7D1E14,
+            baseHex = 0xFFE84847, // sampled from Stitch ref_3dgemhierarchy (04_sample_colors.py)
+            facetLightHex = 0xFFFD878A,
+            facetDarkHex = 0xFF960F1D,
             pattern = TilePattern.DOTS4,
             nameAr = "أحمر",
             glyphInkHex = 0xFFF3E9D2
         ),
         GemPalette(
             colorId = GemColorId.BLUE,
-            baseHex = 0xFF1F6FB2,
-            facetLightHex = 0xFF479BE3,
-            facetDarkHex = 0xFF103F6B,
+            baseHex = 0xFF3F98E6, // sampled from Stitch ref_3dgemhierarchy (04_sample_colors.py)
+            facetLightHex = 0xFF82DBFC,
+            facetDarkHex = 0xFF133B8D,
             pattern = TilePattern.STRIPES45,
             nameAr = "أزرق",
             glyphInkHex = 0xFFF3E9D2
         ),
         GemPalette(
             colorId = GemColorId.GREEN,
-            baseHex = 0xFF2E8B57,
-            facetLightHex = 0xFF43BA77,
-            facetDarkHex = 0xFF195232,
+            baseHex = 0xFF60C443, // sampled from Stitch ref_3dgemhierarchy (04_sample_colors.py)
+            facetLightHex = 0xFFB4FA7A,
+            facetDarkHex = 0xFF136F0F,
             pattern = TilePattern.STRIPES_H,
             nameAr = "أخضر",
             glyphInkHex = 0xFF05262A
         ),
         GemPalette(
             colorId = GemColorId.GOLD,
-            baseHex = 0xFFD9A21B,
-            facetLightHex = 0xFFF7C948,
-            facetDarkHex = 0xFF946B0B,
+            baseHex = 0xFFECAF2E, // sampled from Stitch ref_3dgemhierarchy (04_sample_colors.py)
+            facetLightHex = 0xFFFEEC6F,
+            facetDarkHex = 0xFF984D01,
             pattern = TilePattern.CROSSHATCH,
             nameAr = "عسلي",
             glyphInkHex = 0xFF05262A
         ),
         GemPalette(
             colorId = GemColorId.PURPLE,
-            baseHex = 0xFF7B4FA0,
-            facetLightHex = 0xFFA374CA,
-            facetDarkHex = 0xFF4B2B66,
+            baseHex = 0xFFB251CD, // sampled from Stitch ref_3dgemhierarchy (04_sample_colors.py)
+            facetLightHex = 0xFFF89AF6,
+            facetDarkHex = 0xFF631271,
             pattern = TilePattern.RINGS,
             nameAr = "بنفسجي",
             glyphInkHex = 0xFFF3E9D2
         ),
         GemPalette(
             colorId = GemColorId.TURQUOISE,
-            baseHex = 0xFF2AA6A0,
-            facetLightHex = 0xFF47D1CA,
-            facetDarkHex = 0xFF15635F,
+            baseHex = 0xFF35C8D9, // sampled from Stitch ref_3dgemhierarchy (04_sample_colors.py)
+            facetLightHex = 0xFF62F6F6,
+            facetDarkHex = 0xFF055B69,
             pattern = TilePattern.STRIPES_V,
             nameAr = "فيروزي",
             glyphInkHex = 0xFF05262A
@@ -377,6 +380,8 @@ object ArabicContentPack {
 
     val copy: Map<String, String> = mapOf(
         "splash.credit" to "من Egyphs",
+        "app.title" to "الفرعون الصغير",
+        "splash.loading" to "جاري فتح البوابات...",
         "title.start" to "ابدأ الطريق",
         "title.continue" to "كمّل من البوابة {n}",
         "title.map" to "خريطة الحروف",

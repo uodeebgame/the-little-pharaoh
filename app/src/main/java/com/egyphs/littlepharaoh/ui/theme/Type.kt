@@ -35,6 +35,11 @@ val NotoKufiArabicFamily = FontFamily(
     )
 )
 
+/** Noto Sans Egyptian Hieroglyphs — specimen glyph faces (ref_21glyphspecimen). */
+val EgyptianHieroglyphsFamily = FontFamily(
+    Font(R.font.noto_sans_egyptian_hieroglyphs, FontWeight.Normal)
+)
+
 val IbmPlexSansArabicFamily = FontFamily(
     Font(R.font.ibm_plex_sans_arabic, FontWeight.Normal),
     Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.Medium),

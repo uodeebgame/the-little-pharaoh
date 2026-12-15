@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,6 +19,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -25,8 +28,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,6 +38,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
@@ -72,18 +74,35 @@ import androidx.compose.ui.unit.dp
 import com.egyphs.littlepharaoh.R
 import com.egyphs.littlepharaoh.data.ArabicContentPack
 import com.egyphs.littlepharaoh.data.GateSpec
+import com.egyphs.littlepharaoh.data.GemColorId
+import com.egyphs.littlepharaoh.data.GemPalette
 import com.egyphs.littlepharaoh.data.SaveState
+import com.egyphs.littlepharaoh.ui.components.EnchantedGemTile3D
 import com.egyphs.littlepharaoh.ui.components.GateEmblemCanvas
 import com.egyphs.littlepharaoh.ui.components.HieroglyphSignCanvas
 import com.egyphs.littlepharaoh.ui.theme.PharaohColors
 import com.egyphs.littlepharaoh.ui.theme.PharaohTextStyles
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.egyphs.littlepharaoh.ui.theme.NotoKufiArabicFamily
 
 @Composable
 fun RouteMapScreen(
     save: SaveState,
     all31SlotsSolved: Boolean,
     isReadOnlyTour: Boolean,
-    onBackToTitle: () -> Unit,
+    reduceMotion: Boolean,
+    onOpenAbout: (Boolean) -> Unit,
     onOpenGate: (Int) -> Unit,
     onOpenBook: () -> Unit,
     onOpenLetterMap: () -> Unit,
@@ -91,8 +110,7 @@ fun RouteMapScreen(
     onOpenNameDoor: () -> Unit,
     onOpenRingOrReplayEnding: () -> Unit
 ) {
-    BackHandler { onBackToTitle() }
-
+    // Map is home (decision D3): no back navigation — system back exits.
     val highestReachableGate = remember(save.gatesOpen, save.currentGate) {
         maxOf(
             save.currentGate,
@@ -100,61 +118,35 @@ fun RouteMapScreen(
         ).coerceIn(1, 10)
     }
 
+    // S-04 scenic layout data (390x2100 canvas): station y-fraction + side.
+    data class StationSpec(val gateId: Int, val yFrac: Float, val left: Boolean, val xFrac: Float)
+    val stations = listOf(
+        StationSpec(10, 270f / 2100f, true, 24f / 390f),
+        StationSpec(9, 395f / 2100f, false, 24f / 390f),
+        StationSpec(8, 505f / 2100f, true, 32f / 390f),
+        StationSpec(7, 595f / 2100f, false, 32f / 390f),
+        StationSpec(6, 865f / 2100f, false, 24f / 390f),
+        StationSpec(5, 945f / 2100f, true, 24f / 390f),
+        StationSpec(4, 1020f / 2100f, false, 20f / 390f),
+        StationSpec(3, 1100f / 2100f, true, 20f / 390f),
+        StationSpec(2, 1600f / 2100f, false, 20f / 390f),
+        StationSpec(1, 1790f / 2100f, false, 24f / 390f)
+    )
+    val gateById = remember { ArabicContentPack.gates.associateBy { it.id } }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(PharaohColors.Teal900)
             .testTag("route_map_screen")
     ) {
-        // 3-Region Temple Backdrop stack (GateBg-10 top Iunu, GateBg-05 middle Pyramids, GateBg-01 base Nile)
-        Column(modifier = Modifier.fillMaxSize()) {
-            Image(
-                painter = painterResource(id = R.drawable.gate_bg_10),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            )
-            Image(
-                painter = painterResource(id = R.drawable.gate_bg_05),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            )
-            Image(
-                painter = painterResource(id = R.drawable.gate_bg_01),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            )
-        }
-
-        // Light sanctuary scrim so the 3-region temple artwork stays vibrant
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            PharaohColors.Teal900.copy(alpha = 0.46f),
-                            PharaohColors.Teal900.copy(alpha = 0.32f),
-                            PharaohColors.SanctuaryIndigo.copy(alpha = 0.54f)
-                        )
-                    )
-                )
-        )
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .safeDrawingPadding()
         ) {
-            // Top HUD Bar (with 8dp+ spacing between controls)
+            // Slim HUD (score + settings/about). Letter-map & book live on the
+            // in-world stone tablets at the route foot, per S-04.
             Surface(
                 color = PharaohColors.Teal850.copy(alpha = 0.94f),
                 border = BorderStroke(1.dp, PharaohColors.Teal600),
@@ -167,19 +159,6 @@ fun RouteMapScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    IconButton(
-                        onClick = onBackToTitle,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("map_back_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "العودة",
-                            tint = PharaohColors.Ink100
-                        )
-                    }
-
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = ArabicContentPack.text("map.title"),
@@ -190,32 +169,6 @@ fun RouteMapScreen(
                             text = "النقاط: ${save.stats.totalScore}" + if (isReadOnlyTour) " (عرض فقط)" else "",
                             style = PharaohTextStyles.Caption,
                             color = PharaohColors.Ink300
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenLetterMap,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("map_letter_map_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.MenuBook,
-                            contentDescription = ArabicContentPack.text("title.map"),
-                            tint = PharaohColors.Ink100
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenBook,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("map_book_button")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.AutoStories,
-                            contentDescription = "الكتاب",
-                            tint = PharaohColors.Gold500
                         )
                     }
 
@@ -231,54 +184,221 @@ fun RouteMapScreen(
                             tint = PharaohColors.Ink100
                         )
                     }
+
+                    IconButton(
+                        onClick = { onOpenAbout(true) },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("map_about_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Info,
+                            contentDescription = ArabicContentPack.text("title.about"),
+                            tint = PharaohColors.Ink100
+                        )
+                    }
                 }
             }
 
-            // Scrollable road climbing from bottom (Gate 1) to top (Ished Tree & Gate 10)
-            // Note: Gates listed 10 down to 1 so Gate 1 sits at the bottom and road climbs upward!
-            val gatesDescending = remember { ArabicContentPack.gates.reversed() }
-
-            LazyColumn(
+            // S-04 scenic canvas: 390x2100 route, scrollable (Gate 1 at the foot).
+            BoxWithConstraints(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = 560.dp)
-                    .align(Alignment.CenterHorizontally),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
             ) {
-                // Summit: Ished Tree & Iunu (Hidden until all 31 connector slots are solved: P-32)
-                item(key = "summit_ished") {
-                    SummitIshedHeader(
-                        all31SlotsSolved = all31SlotsSolved,
-                        strandsMatched = save.strandsMatched,
-                        ringClosed = save.ringClosed,
-                        onOpenNameDoor = onOpenNameDoor,
-                        onOpenRingOrReplayEnding = onOpenRingOrReplayEnding
+                val canvasW = maxWidth
+                val canvasH = canvasW * (2100f / 390f)
+                Box(
+                    modifier = Modifier
+                        .width(canvasW)
+                        .height(canvasH)
+                ) {
+                    // 3-region temple stack: summit (10) / pyramids (05) / Nile base (01)
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        Image(
+                            painter = painterResource(id = R.drawable.gate_bg_10),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxWidth().weight(1f)
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.gate_bg_05),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxWidth().weight(1f)
+                        )
+                        Image(
+                            painter = painterResource(id = R.drawable.gate_bg_01),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxWidth().weight(1f)
+                        )
+                    }
+
+                    // Light sanctuary scrim so the temple artwork stays vibrant
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(
+                                        PharaohColors.Teal900.copy(alpha = 0.46f),
+                                        PharaohColors.Teal900.copy(alpha = 0.32f),
+                                        PharaohColors.SanctuaryIndigo.copy(alpha = 0.54f)
+                                    )
+                                )
+                            )
                     )
-                }
 
-                items(gatesDescending, key = { it.id }) { gate ->
-                    val isOpen = gate.id in save.gatesOpen
-                    val isCurrentActive = !isOpen && gate.id == highestReachableGate
-                    val isUnlocked = isOpen || gate.id <= highestReachableGate
-
-                    val gateLevels = ArabicContentPack.levelsForGate(gate.id)
-                    val completedCount = gateLevels.count { it.id in save.activeWords }
-                    val earnedStars = gateLevels.sumOf { save.bestWords[it.id]?.stars ?: 0 }
-
-                    GateRouteNodeCard(
-                        gate = gate,
-                        isOpen = isOpen,
-                        isCurrentActive = isCurrentActive,
-                        isUnlocked = isUnlocked,
-                        completedWordsCount = completedCount,
-                        totalWordsCount = gateLevels.size,
-                        earnedStars = earnedStars,
-                        maxStars = gateLevels.size * 3,
-                        onClick = {
-                            if (isUnlocked) onOpenGate(gate.id)
+                    // S-04 winding gold route (lower half, ends at the broken gate)
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val sx = size.width / 390f
+                        val sy = size.height / 2100f
+                        val route = Path().apply {
+                            moveTo(225f * sx, 1810f * sy)
+                            cubicTo(265f * sx, 1740f * sy, 295f * sx, 1680f * sy, 260f * sx, 1620f * sy)
+                            cubicTo(225f * sx, 1560f * sy, 155f * sx, 1470f * sy, 145f * sx, 1350f * sy)
+                            cubicTo(135f * sx, 1230f * sy, 80f * sx, 1190f * sy, 96f * sx, 1120f * sy)
+                            cubicTo(112f * sx, 1065f * sy, 200f * sx, 1055f * sy, 255f * sx, 1038f * sy)
                         }
-                    )
+                        drawPath(
+                            path = route,
+                            color = PharaohColors.Gold500.copy(alpha = 0.25f),
+                            style = Stroke(width = 7.dp.toPx(), cap = StrokeCap.Round)
+                        )
+                        drawPath(
+                            path = route,
+                            color = PharaohColors.Gold500,
+                            style = Stroke(width = 2.5.dp.toPx(), cap = StrokeCap.Round)
+                        )
+                    }
+
+                    // Summit block (HTML: top-24 left-8)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(end = canvasW * 0.082f, top = canvasH * 0.0457f),
+                        contentAlignment = AbsoluteAlignment.TopLeft
+                    ) {
+                        Box(modifier = Modifier.width(canvasW * 0.62f)) {
+                            SummitIshedHeader(
+                                all31SlotsSolved = all31SlotsSolved,
+                                strandsMatched = save.strandsMatched,
+                                ringClosed = save.ringClosed,
+                                onOpenNameDoor = onOpenNameDoor,
+                                onOpenRingOrReplayEnding = onOpenRingOrReplayEnding
+                            )
+                        }
+                    }
+
+                    // Gate stations along the route
+                    stations.forEach { st ->
+                        val gate = gateById.getValue(st.gateId)
+                        val isOpen = gate.id in save.gatesOpen
+                        val isCurrent = !isOpen && gate.id == highestReachableGate
+                        val isUnlocked = isOpen || gate.id <= highestReachableGate
+                        val isNextLocked = !isUnlocked && gate.id == highestReachableGate + 1
+                        val gateLevels = ArabicContentPack.levelsForGate(gate.id)
+                        val completed = gateLevels.count { it.id in save.activeWords }
+                        val earned = gateLevels.sumOf { save.bestWords[it.id]?.stars ?: 0 }
+                        val maxStars = gateLevels.size * 3
+                        val stars3 = if (maxStars == 0) 0 else
+                            kotlin.math.round(earned * 3f / maxStars).toInt().coerceIn(0, 3)
+                        val stationState = when {
+                            isOpen -> StationState.Open
+                            isCurrent -> StationState.Current
+                            isNextLocked -> StationState.NextLocked
+                            else -> StationState.LockedFar
+                        }
+                        val label = buildString {
+                            append("${toArabicIndic(gate.id)}. ${gate.nameAr}")
+                            when (stationState) {
+                                StationState.Open -> append(" " + "★".repeat(stars3) + "☆".repeat(3 - stars3))
+                                StationState.Current -> append(
+                                    " · العب ${toArabicIndic(completed)}/${toArabicIndic(gateLevels.size)}"
+                                )
+                                StationState.NextLocked -> append(" · مسار مقطوع")
+                                StationState.LockedFar -> Unit
+                            }
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(
+                                    start = if (st.left) 0.dp else canvasW * st.xFrac,
+                                    end = if (st.left) canvasW * st.xFrac else 0.dp,
+                                    top = canvasH * st.yFrac
+                                ),
+                            contentAlignment = if (st.left) AbsoluteAlignment.TopLeft else AbsoluteAlignment.TopRight
+                        ) {
+                            ScenicStation(
+                                gateId = gate.id,
+                                stationState = stationState,
+                                label = label,
+                                reduceMotion = reduceMotion,
+                                onClick = { if (isUnlocked) onOpenGate(gate.id) }
+                            )
+                        }
+                    }
+
+                    // Nile label (HTML: top-[1850px] left-6)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(end = canvasW * 0.0615f, top = canvasH * (1850f / 2100f)),
+                        contentAlignment = AbsoluteAlignment.TopLeft
+                    ) {
+                        Surface(
+                            color = PharaohColors.Teal850.copy(alpha = 0.9f),
+                            shape = RoundedCornerShape(50),
+                            border = BorderStroke(1.dp, PharaohColors.Gold500.copy(alpha = 0.5f))
+                        ) {
+                            Text(
+                                text = "النيل",
+                                style = PharaohTextStyles.Caption.copy(
+                                    fontFamily = NotoKufiArabicFamily,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp,
+                                    lineHeight = 16.sp
+                                ),
+                                color = Color(0xFFA5F3FC),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+
+                    // In-world stone tablets at the southern base (S-04 bottom bar)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(
+                                start = canvasW * 0.0513f,
+                                end = canvasW * 0.0513f,
+                                bottom = canvasH * 0.0152f
+                            ),
+                        contentAlignment = Alignment.BottomCenter
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            StoneTablet(
+                                text = ArabicContentPack.text("title.map"),
+                                textColor = PharaohColors.Ink100,
+                                testTag = "map_letter_map_button",
+                                modifier = Modifier.weight(1f),
+                                onClick = onOpenLetterMap
+                            )
+                            StoneTablet(
+                                text = "الكتاب",
+                                textColor = PharaohColors.Gold500,
+                                testTag = "map_book_button",
+                                modifier = Modifier.weight(1f),
+                                onClick = onOpenBook
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -379,12 +499,12 @@ private fun SummitIshedHeader(
                     tint = PharaohColors.Ink500
                 )
                 Text(
-                    text = "إيونو وشجرة الإشيد",
+                    text = "أونو",
                     style = PharaohTextStyles.SectionTitle,
                     color = PharaohColors.Ink300
                 )
                 Text(
-                    text = "تظهر الشجرة بعد فتح كل البوابات العشر (٣١ وصلة)",
+                    text = "شجرة الإشيد (مغلقة · ٣١ وصلة)",
                     style = PharaohTextStyles.Caption,
                     color = PharaohColors.Ink500,
                     textAlign = TextAlign.Center
@@ -394,144 +514,130 @@ private fun SummitIshedHeader(
     }
 }
 
+private enum class StationState { LockedFar, NextLocked, Current, Open }
+
+private fun toArabicIndic(value: Int): String =
+    value.toString().map { '٠' + (it - '0') }.joinToString("")
+
+private val goldSpecimenPalette: GemPalette
+    get() = ArabicContentPack.colours.first { it.colorId == GemColorId.GOLD }
+
 @Composable
-private fun GateRouteNodeCard(
-    gate: GateSpec,
-    isOpen: Boolean,
-    isCurrentActive: Boolean,
-    isUnlocked: Boolean,
-    completedWordsCount: Int,
-    totalWordsCount: Int,
-    earnedStars: Int,
-    maxStars: Int,
+private fun StoneTablet(
+    text: String,
+    textColor: Color,
+    testTag: String,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    val borderColor = when {
-        isOpen -> PharaohColors.Gold500
-        isCurrentActive -> PharaohColors.Gold400
-        else -> PharaohColors.Teal600
-    }
-    val lineColor = when {
-        isOpen -> PharaohColors.Gold500
-        isCurrentActive -> PharaohColors.ErrorText
-        else -> PharaohColors.Teal700
-    }
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth()
+    Surface(
+        color = PharaohColors.Teal850.copy(alpha = 0.94f),
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, PharaohColors.Gold500),
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .clickable(onClick = onClick)
+            .testTag(testTag)
     ) {
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = if (isUnlocked) {
-                    PharaohColors.Teal850.copy(alpha = 0.92f)
-                } else {
-                    PharaohColors.Teal900.copy(alpha = 0.72f)
-                }
-            ),
-            border = BorderStroke(if (isCurrentActive) 2.dp else 1.2.dp, borderColor),
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(enabled = isUnlocked, onClick = onClick)
-                .testTag("map_gate_card_${gate.id}")
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // False-door gate emblem badge framed over actual gate temple artwork
-                Surface(
-                    color = if (isOpen) PharaohColors.Gold500.copy(alpha = 0.16f) else PharaohColors.Teal800,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, borderColor),
-                    modifier = Modifier.size(60.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Image(
-                            painter = painterResource(id = gate.bgDrawableRes),
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            alpha = if (isUnlocked) 0.85f else 0.35f,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(PharaohColors.Teal900.copy(alpha = 0.38f))
-                        )
-                        GateEmblemCanvas(
-                            emblemId = gate.emblemId,
-                            tint = if (isUnlocked) PharaohColors.Gold400 else PharaohColors.Ink500,
-                            size = 32.dp
-                        )
-                    }
-                }
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = text,
+                style = PharaohTextStyles.Caption.copy(
+                    fontFamily = NotoKufiArabicFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                ),
+                color = textColor
+            )
+        }
+    }
+}
 
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "${gate.id}. ${gate.nameAr}",
-                        style = PharaohTextStyles.SectionTitle,
-                        color = if (isUnlocked) PharaohColors.Ink100 else PharaohColors.Ink500
-                    )
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = if (isOpen) "مفتوحة · $completedWordsCount/$totalWordsCount"
-                            else if (isUnlocked) "كلمات: $completedWordsCount/$totalWordsCount"
-                            else "مغلقة",
-                            style = PharaohTextStyles.Caption,
-                            color = if (isOpen) PharaohColors.Gold400 else PharaohColors.Ink300
-                        )
-                        if (earnedStars > 0) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Star,
-                                    contentDescription = null,
-                                    tint = PharaohColors.Gold500,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                                Text(
-                                    text = "$earnedStars/$maxStars",
-                                    style = PharaohTextStyles.Caption,
-                                    color = PharaohColors.Gold400
-                                )
-                            }
+@Composable
+private fun ScenicStation(
+    gateId: Int,
+    stationState: StationState,
+    label: String,
+    reduceMotion: Boolean,
+    onClick: () -> Unit
+) {
+    val isClickable = stationState == StationState.Current || stationState == StationState.Open
+    val chipBorder = when (stationState) {
+        StationState.Open, StationState.Current -> PharaohColors.Gold500
+        StationState.NextLocked -> PharaohColors.ErrorFill.copy(alpha = 0.7f)
+        StationState.LockedFar -> PharaohColors.Gold500.copy(alpha = 0.35f)
+    }
+    val chipTextColor = when (stationState) {
+        StationState.NextLocked -> Color(0xFFFECACA)
+        StationState.LockedFar -> PharaohColors.Ink300
+        else -> PharaohColors.Ink100
+    }
+
+    val pulse by if (!reduceMotion && stationState == StationState.Current) {
+        val inf = rememberInfiniteTransition(label = "station_gem_pulse")
+        inf.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.07f,
+            animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+            label = "pulse"
+        )
+    } else {
+        mutableFloatStateOf(1f)
+    }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier
+            .clickable(enabled = isClickable, onClick = onClick)
+            .testTag("map_gate_card_$gateId")
+    ) {
+        when (stationState) {
+            StationState.LockedFar -> {
+                Box(
+                    modifier = Modifier
+                        .size(16.dp)
+                        .clip(CircleShape)
+                        .background(PharaohColors.Teal900)
+                        .border(1.dp, PharaohColors.Gold500.copy(alpha = 0.45f), CircleShape)
+                )
+            }
+            StationState.NextLocked -> Unit // broken chip only (S-04 stela-broken)
+            StationState.Current, StationState.Open -> {
+                Box(
+                    modifier = Modifier
+                        .size(if (stationState == StationState.Current) 44.dp else 36.dp)
+                        .graphicsLayer {
+                            scaleX = pulse
+                            scaleY = pulse
                         }
-                    }
-                }
-
-                if (isOpen) {
-                    Icon(
-                        imageVector = Icons.Filled.CheckCircle,
-                        contentDescription = "مفتوحة",
-                        tint = PharaohColors.Gold500
-                    )
-                } else if (!isUnlocked) {
-                    Icon(
-                        imageVector = Icons.Filled.Lock,
-                        contentDescription = "مغلقة",
-                        tint = PharaohColors.Ink500
+                ) {
+                    // Specimen faceted amber gem node (S-04 active-gate node), no glyph.
+                    EnchantedGemTile3D(
+                        palette = goldSpecimenPalette,
+                        letter = null,
+                        size = if (stationState == StationState.Current) 44.dp else 36.dp,
+                        reduceMotion = reduceMotion
                     )
                 }
             }
         }
-
-        // 3dp route spine connector below gate card (broken red hairline on active/unopened gate: AC-S04-3)
-        if (gate.id > 1) {
-            Box(
-                modifier = Modifier
-                    .width(if (isOpen) 3.dp else 2.dp)
-                    .height(14.dp)
-                    .background(lineColor)
+        Surface(
+            color = PharaohColors.Teal850.copy(alpha = 0.92f),
+            shape = RoundedCornerShape(8.dp),
+            border = BorderStroke(1.dp, chipBorder)
+        ) {
+            Text(
+                text = label,
+                style = PharaohTextStyles.Caption.copy(
+                    fontFamily = NotoKufiArabicFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp
+                ),
+                color = chipTextColor,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
             )
         }
     }

@@ -5,6 +5,13 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -69,7 +76,8 @@ import com.egyphs.littlepharaoh.ui.theme.PharaohTextStyles
 
 @Composable
 fun SplashScreen(
-    onSkipSplash: () -> Unit
+    onSkipSplash: () -> Unit,
+    reduceMotion: Boolean = false
 ) {
     Box(
         modifier = Modifier
@@ -109,305 +117,102 @@ fun SplashScreen(
                     .background(PharaohColors.Gold500)
             )
 
+            // Game logo (pharaoh emblem) — its Title-screen home was removed in P5 (D3);
+            // splash is now the brand moment.
+            Surface(
+                color = PharaohColors.Teal850,
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, PharaohColors.Gold500.copy(alpha = 0.6f)),
+                modifier = Modifier.size(180.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.pharaoh_emblem),
+                    contentDescription = "الفرعون الصغير",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
             Text(
                 text = ArabicContentPack.text("splash.credit"),
                 style = PharaohTextStyles.Caption,
                 color = PharaohColors.Ink300
             )
+
+            // S-01: game title + loading line under the emblem/credit stack.
+            Text(
+                text = ArabicContentPack.text("app.title"),
+                style = PharaohTextStyles.Display,
+                color = PharaohColors.Gold500,
+                textAlign = TextAlign.Center
+            )
+
+            val loadingPulse = if (!reduceMotion) {
+                val pulse = rememberInfiniteTransition(label = "splash_loading")
+                pulse.animateFloat(
+                    initialValue = 0.45f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+                    label = "loading_alpha"
+                )
+            } else {
+                remember { mutableFloatStateOf(1f) }
+            }
+            Text(
+                text = ArabicContentPack.text("splash.loading"),
+                style = PharaohTextStyles.BodyStrong,
+                color = PharaohColors.Ink300.copy(alpha = loadingPulse.value)
+            )
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/**
+ * About dialog — extracted from the removed Title screen (decision D3);
+ * opened from the route-map HUD and rendered at the app root.
+ */
 @Composable
-fun TitleScreen(
-    hasResumableProgress: Boolean,
-    resumeGateNumber: Int,
-    reduceMotion: Boolean,
-    aboutVisible: Boolean,
-    startupBanner: String?,
-    onDismissBanner: () -> Unit,
-    onPrimaryStartOrContinue: () -> Unit,
-    onNewGame: () -> Unit,
-    onOpenLetterMap: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenAbout: (Boolean) -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(PharaohColors.Teal900)
-            .testTag("title_screen")
-    ) {
-        TempleBackdropLayer(
-            backdropRes = R.drawable.gate_bg_01,
-            reduceMotion = reduceMotion,
-            dimAlpha = 0.44f
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeDrawingPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            // Optional non-blocking notice banner (save.newer / save.corrupt)
-            if (startupBanner != null) {
-                Surface(
-                    color = PharaohColors.Teal800,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, PharaohColors.Gold500),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .widthIn(max = 480.dp)
-                        .padding(bottom = 12.dp)
-                        .testTag("startup_banner")
-                ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = startupBanner,
-                            style = PharaohTextStyles.Caption,
-                            color = PharaohColors.Ink100,
-                            modifier = Modifier.weight(1f)
-                        )
-                        TextButton(onClick = onDismissBanner) {
-                            Text("حسناً", color = PharaohColors.Gold500)
-                        }
-                    }
-                }
-            } else {
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            // Top/Center Game Lockup (AC-S02: no gameplay colors on title)
+fun AboutDialog(onDismiss: () -> Unit) {
+    BackHandler { onDismiss() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = PharaohColors.Teal850,
+        titleContentColor = PharaohColors.Gold500,
+        textContentColor = PharaohColors.Ink100,
+        title = {
+            Text(
+                text = ArabicContentPack.text("title.about"),
+                style = PharaohTextStyles.SectionTitle
+            )
+        },
+        text = {
             Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.widthIn(max = 480.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState())
             ) {
-                Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(2.dp, PharaohColors.Gold500),
-                    color = PharaohColors.SanctuaryIndigo,
-                    modifier = Modifier
-                        .size(168.dp)
-                        .graphicsLayer {
-                            rotationX = 4f
-                            cameraDistance = 12f * density
-                        }
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.pharaoh_emblem),
-                        contentDescription = ArabicContentPack.PHARAOH_NAME_DISPLAY,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
-
                 Text(
-                    text = "الفرعون الصغير",
-                    style = PharaohTextStyles.Display,
-                    color = PharaohColors.Gold500,
-                    textAlign = TextAlign.Center
+                    text = ArabicContentPack.text("credits.body"),
+                    style = PharaohTextStyles.BodyStrong,
+                    color = PharaohColors.Ink100
+                )
+                Text(
+                    text = ArabicContentPack.GLYPH_NOTE_AR,
+                    style = PharaohTextStyles.Caption,
+                    color = PharaohColors.Ink300
+                )
+                Text(
+                    text = ArabicContentPack.text("credits.glyphs"),
+                    style = PharaohTextStyles.Caption,
+                    color = PharaohColors.Ink500
                 )
             }
-
-            // Center CTA block: Exact ONE primary gold button (AC-S02-1)
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .widthIn(max = 420.dp)
-                    .padding(vertical = 24.dp)
-            ) {
-                val primaryLabel = if (hasResumableProgress) {
-                    ArabicContentPack.text("title.continue", n = resumeGateNumber)
-                } else {
-                    ArabicContentPack.text("title.start")
-                }
-
-                Button(
-                    onClick = onPrimaryStartOrContinue,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = PharaohColors.Gold500,
-                        contentColor = PharaohColors.Teal900
-                    ),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .testTag("title_primary_cta")
-                ) {
-                    Text(
-                        text = primaryLabel,
-                        style = PharaohTextStyles.SectionTitle
-                    )
-                }
-
-                if (hasResumableProgress) {
-                    OutlinedButton(
-                        onClick = onNewGame,
-                        border = BorderStroke(1.dp, PharaohColors.Teal600),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = PharaohColors.Ink100),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("title_new_game_button")
-                    ) {
-                        Text(
-                            text = "رحلة جديدة (البوابة ١)",
-                            style = PharaohTextStyles.BodyStrong
-                        )
-                    }
-                }
-
-                // Three quiet secondary links with 8dp+ gap (AC-S02)
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    TextButton(
-                        onClick = onOpenLetterMap,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("title_letter_map_link")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.MenuBook,
-                            contentDescription = null,
-                            tint = PharaohColors.Ink300,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.size(6.dp))
-                        Text(
-                            text = ArabicContentPack.text("title.map"),
-                            style = PharaohTextStyles.Body,
-                            color = PharaohColors.Ink300
-                        )
-                    }
-
-                    TextButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("title_settings_link")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Settings,
-                            contentDescription = null,
-                            tint = PharaohColors.Ink300,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.size(6.dp))
-                        Text(
-                            text = "الإعدادات",
-                            style = PharaohTextStyles.Body,
-                            color = PharaohColors.Ink300
-                        )
-                    }
-
-                    TextButton(
-                        onClick = { onOpenAbout(true) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("title_about_link")
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Info,
-                            contentDescription = null,
-                            tint = PharaohColors.Ink300,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.size(6.dp))
-                        Text(
-                            text = ArabicContentPack.text("title.about"),
-                            style = PharaohTextStyles.Body,
-                            color = PharaohColors.Ink300
-                        )
-                    }
-                }
-            }
-
-            // Lower third Studio Credit at 60% alpha (Design.md §1.3 Lockup B/plate)
-            Surface(
-                color = PharaohColors.Ink100.copy(alpha = 0.92f),
-                shape = RoundedCornerShape(10.dp),
-                modifier = Modifier
-                    .alpha(0.60f)
-                    .padding(bottom = 4.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.egyphs_studio_logo),
-                        contentDescription = ArabicContentPack.text("credits.body"),
-                        modifier = Modifier.size(28.dp)
-                    )
-                    Text(
-                        text = ArabicContentPack.text("splash.credit"),
-                        style = PharaohTextStyles.Caption,
-                        color = Color(0xFF362517)
-                    )
-                }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("حسناً", color = PharaohColors.Gold500)
             }
         }
-
-        if (aboutVisible) {
-            BackHandler { onOpenAbout(false) }
-            AlertDialog(
-                onDismissRequest = { onOpenAbout(false) },
-                containerColor = PharaohColors.Teal850,
-                titleContentColor = PharaohColors.Gold500,
-                textContentColor = PharaohColors.Ink100,
-                title = {
-                    Text(
-                        text = ArabicContentPack.text("title.about"),
-                        style = PharaohTextStyles.SectionTitle
-                    )
-                },
-                text = {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.verticalScroll(rememberScrollState())
-                    ) {
-                        Text(
-                            text = ArabicContentPack.text("credits.body"),
-                            style = PharaohTextStyles.BodyStrong,
-                            color = PharaohColors.Ink100
-                        )
-                        Text(
-                            text = ArabicContentPack.GLYPH_NOTE_AR,
-                            style = PharaohTextStyles.Caption,
-                            color = PharaohColors.Ink300
-                        )
-                        Text(
-                            text = ArabicContentPack.text("credits.glyphs"),
-                            style = PharaohTextStyles.Caption,
-                            color = PharaohColors.Ink500
-                        )
-                    }
-                },
-                confirmButton = {
-                    TextButton(onClick = { onOpenAbout(false) }) {
-                        Text("حسناً", color = PharaohColors.Gold500)
-                    }
-                }
-            )
-        }
-    }
+    )
 }
 
 @Composable
