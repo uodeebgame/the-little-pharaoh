@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gold_500">#F3982F</color>
+    <color name="teal_900">#05262A</color>
+    <color name="temple_950">#090B1A</color>
+    <string name="app_name">الفرعون الصغير</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_gem_tile">جوهرة هيروغليفية</string>
+    <string name="cd_ished_tree">شجرة الإشيد في إيونو</string>
+    <string name="cd_pause">إيقاف مؤقت</string>
+    <string name="cd_pharaoh_emblem">شعار الفرعون الصغير</string>
+    <string name="cd_queen">الملكة الأم</string>
+    <string name="cd_seal">ختم البوابة</string>
+    <string name="cd_shen_ring">حلقة الشن</string>
+    <string name="cd_studio_logo">شعار استوديو إيجيفس</string>
+    <string name="studio_name">Egyphs Entertainment</string>
+    <style name="Theme.LittlePharaoh" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/temple_950</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

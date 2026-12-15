@@ -1,0 +1,178 @@
+[
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_03.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_03.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/font_ibm_plex_sans_arabic_semibold.ttf.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/font/ibm_plex_sans_arabic_semibold.ttf"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/xml_data_extraction_rules.xml.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_05.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_05.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_03.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_03.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/font_ibm_plex_sans_arabic_bold.ttf.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/font/ibm_plex_sans_arabic_bold.ttf"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_07.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_07.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_01.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_01.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_pharaoh_emblem.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/pharaoh_emblem.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/font_ibm_plex_sans_arabic.ttf.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/font/ibm_plex_sans_arabic.ttf"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_ref_gems_sheet.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/ref_gems_sheet.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_07.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_07.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable_ic_launcher_foreground_img.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable/ic_launcher_foreground_img.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_05.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_05.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_09.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_09.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_04.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_04.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_04.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_04.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_02.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_02.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_10.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_10.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_10.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_10.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_09.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_09.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_02.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_02.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_06.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_06.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_gate_bg_08.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/gate_bg_08.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_08.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_08.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_01.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_01.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_egyphs_studio_logo.png.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/egyphs_studio_logo.png"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/xml_backup_rules.xml.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable-nodpi_board_grid_06.jpg.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable-nodpi/board_grid_06.jpg"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/font_noto_kufi_arabic.ttf.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/font/noto_kufi_arabic.ttf"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.egyphs.littlepharaoh.app-debug-54:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.egyphs.littlepharaoh.app-main-56:/drawable/ic_launcher_foreground.xml"
+    }
+]
