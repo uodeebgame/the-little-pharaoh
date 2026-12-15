@@ -2,7 +2,7 @@ name: emulator-review
 
 # Review build: boots an Android emulator, installs the debug APK, drives the
 # real UI and captures screenshots plus logcat (see emulator_review.sh).
-# Runs only on ci/** branches and on manual dispatch.
+# Runs only on the ci-review branch and on manual dispatch.
 
 on:
   push:
@@ -66,7 +66,15 @@ jobs:
           ./gradlew :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log | tail -80
 
       - name: Run emulator and capture screens
-        run: bash emulator_review.sh
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim -camera-back none -camera-front none
+          script: bash emulator_review.sh
 
       - name: Upload screenshots and logs
         if: always()
@@ -80,10 +88,12 @@ jobs:
         if: always()
         run: |
           set -o pipefail
+          set -x
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan review-artifacts-build
           git rm -rf . > /dev/null 2>&1 || true
+          ls -R artifacts | head -40
           git add -A
-          git commit -m "review artifacts run ${GITHUB_RUN_NUMBER}" || echo "nothing to commit"
-          git push -f origin HEAD:review-artifacts
+          git commit --allow-empty -m "review artifacts run ${GITHUB_RUN_NUMBER}" 2>&1 | tail -3
+          git push -f origin HEAD:review-artifacts 2>&1 | tail -10
