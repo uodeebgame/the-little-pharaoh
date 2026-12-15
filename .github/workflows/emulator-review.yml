@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   emulator-review:
@@ -75,3 +75,16 @@ jobs:
           name: emulator-review
           path: artifacts/**
           if-no-files-found: warn
+
+      - name: Publish screenshots to the review-artifacts branch
+        if: always()
+        run: |
+          set -o pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan review-artifacts-build
+          git rm -rf . > /dev/null 2>&1 || true
+          cp -r artifacts ./artifacts
+          git add -A
+          git commit -m "review artifacts run ${GITHUB_RUN_NUMBER}" || echo "nothing to commit"
+          git push -f origin HEAD:review-artifacts
