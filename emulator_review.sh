@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Boots an Android emulator, installs the debug APK, walks the real UI and
-# captures screenshots, UI dumps and logcat into $GITHUB_WORKSPACE/artifacts.
+# Runs against a booted Android emulator (started by the CI job), installs the
+# debug APK, walks the real UI and captures screenshots, UI dumps and logcat
+# into $GITHUB_WORKSPACE/artifacts.
 set -uo pipefail
 
 SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
@@ -16,44 +17,16 @@ APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
 echo "APK=$APK"
 [ -n "$APK" ] || { echo "no apk built"; exit 1; }
 
-pick_image() {
-  IMG=""
-  for cand in "system-images;android-35;google_apis;x86_64" "system-images;android-34;google_apis;x86_64"; do
-    if [ -d "$SDK/$(echo "$cand" | tr ';' '/')" ]; then IMG="$cand"; return 0; fi
-  done
-  return 1
-}
-if ! pick_image; then
-  echo "no system image yet, installing android-35 google_apis x86_64"
-  sdkmanager --install "system-images;android-35;google_apis;x86_64" > /tmp/sdk_img.log 2>&1 || tail -5 /tmp/sdk_img.log
-  pick_image || true
-fi
-echo "IMG=$IMG"
-[ -n "$IMG" ] || { echo "no system image installed"; ls "$SDK/system-images" || true; exit 1; }
-echo no | avdmanager create avd -n review -k "$IMG" -d pixel_6 --force
-echo "avds: $(emulator -list-avds | tr '\n' ' ')"
-nohup emulator -avd review -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics \
-  -gpu swiftshader_indirect -camera-back none -camera-front none \
-  -netdelay none -netspeed full > "$OUT/emulator.log" 2>&1 &
-adb start-server
-sleep 20
-echo "--- emulator.log so far ---"; tail -30 "$OUT/emulator.log" || true
-if ! timeout 480 adb wait-for-device; then
-  echo "adb wait-for-device TIMED OUT"
-  tail -60 "$OUT/emulator.log" || true
-  exit 1
-fi
+echo "devices:"; adb devices
+adb wait-for-device
 BOOTED=0
-for _ in $(seq 1 240); do
+for _ in $(seq 1 150); do
   if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then BOOTED=1; break; fi
   sleep 2
 done
-if [ "$BOOTED" != "1" ]; then
-  echo "emulator did not finish booting"
-  tail -60 "$OUT/emulator.log" || true
-  exit 1
-fi
-echo "boot_completed=$(adb shell getprop sys.boot_completed | tr -d '\r')"
+echo "boot_completed=$BOOTED sdk=$(adb shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r') model=$(adb shell getprop ro.product.model 2>/dev/null | tr -d '\r')"
+if [ "$BOOTED" != "1" ]; then echo "device not booted"; adb devices; exit 1; fi
+
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
